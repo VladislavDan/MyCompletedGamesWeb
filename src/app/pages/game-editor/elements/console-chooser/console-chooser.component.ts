@@ -1,12 +1,16 @@
-import {ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, ViewChild} from '@angular/core';
-import {COMMA, ENTER} from '@angular/cdk/keycodes';
-import {MatChipInputEvent} from '@angular/material/chips';
-import {MatAutocompleteSelectedEvent} from '@angular/material/autocomplete';
-import {FormControl} from '@angular/forms';
-import {Observable} from 'rxjs';
-import {map, startWith} from 'rxjs/operators';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  Output
+} from '@angular/core';
+import {Subscription} from 'rxjs';
 
-import {InitializationDataService} from '../../../../common/services/initialization-data.service';
+import {ConsolesService} from '../../../../common/services/consoles.service';
+import {IConsoleItem} from '../../../../common/types/IConsoleItem';
 
 @Component({
   selector: 'console-chooser',
@@ -14,74 +18,50 @@ import {InitializationDataService} from '../../../../common/services/initializat
   styleUrls: ['./console-chooser.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ConsoleChooserComponent {
+export class ConsoleChooserComponent implements OnDestroy {
 
-  @ViewChild('consoleNameInput')
-  public consoleNameInput: ElementRef<HTMLInputElement> | undefined;
+  public readonly noConsoleID = -1;
+
+  public consoles: IConsoleItem[] = [];
+
+  private _consoleID: number | null = null;
+
+  private subscription: Subscription = new Subscription();
 
   @Input()
-  public consoleName: string = '';
+  get consoleID(): number | null {
+    return this._consoleID;
+  }
+  set consoleID(value: number | null) {
+    this._consoleID = value;
+  }
 
   @Output()
-  public consoleNameChange = new EventEmitter<string>();
-
-  public separatorKeysCodes: number[] = [ENTER, COMMA];
-  public consolesNamesControl = new FormControl();
-  public filteredConsolesNames: Observable<string[]>;
+  public consoleIDChange = new EventEmitter<number | null>();
 
   constructor(
-    private initializationDataService: InitializationDataService,
+    private consolesService: ConsolesService,
+    private changeDetectorRef: ChangeDetectorRef
   ) {
 
-    this.filteredConsolesNames = this.consolesNamesControl.valueChanges.pipe(
-      startWith(null),
-      map((consoleName: string | null) => {
-        return consoleName
-          ? this.filterConsolesNames(consoleName)
-          : this.initializationDataService.allConsolesName.slice()
-      }));
-  }
-
-  add(event: MatChipInputEvent): void {
-    const value = (event.value || '').trim();
-
-    if (value) {
-      this.consoleName = value;
-      this.consoleNameChange.emit(this.consoleName);
-    }
-
-    event.chipInput!.clear();
-
-    this.consolesNamesControl.setValue(null);
-  }
-
-  remove(): void {
-    this.consoleName = '';
-    this.consoleNameChange.emit(this.consoleName);
-  }
-
-  selected(event: MatAutocompleteSelectedEvent): void {
-    this.consoleName = event.option.viewValue;
-    this.consoleNameChange.emit(this.consoleName);
-
-    if (this.consoleNameInput) {
-      this.consoleNameInput.nativeElement.value = '';
-    }
-
-    this.consolesNamesControl.setValue(null);
-  }
-
-  private filterConsolesNames(value: string): string[] {
-    const filterValue = value.toLowerCase();
-    const filteredConsoleNames = this.initializationDataService.allConsolesName.filter((consoleName: string) => {
-        return consoleName.toLowerCase().includes(filterValue)
-      }
+    this.subscription.add(
+      consolesService.consolesLoadChannel.subscribe((consoles: IConsoleItem[]) => {
+        this.consoles = consoles.filter((consoleItem: IConsoleItem) => consoleItem.name !== '');
+        this.changeDetectorRef.markForCheck();
+      })
     );
+  }
 
-    if(filteredConsoleNames.length === 0) {
-      return [value];
-    }
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
 
-    return filteredConsoleNames;
+  public get consoleSelectValue(): number {
+    return this._consoleID === null ? this.noConsoleID : this._consoleID;
+  }
+
+  public onConsoleSelect(value: number): void {
+    this._consoleID = value === this.noConsoleID ? null : value;
+    this.consoleIDChange.emit(this._consoleID);
   }
 }

@@ -1,38 +1,72 @@
-import {Component, OnDestroy} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Location} from '@angular/common'
 import {Subscription} from 'rxjs';
 
 import {IGame} from '../../common/types/IGame';
 import {ConfirmService} from '../../parts/confirm/confirm.service';
-import {ErrorService} from '../../parts/error/error.service';
 import {ActivatedRoute} from '@angular/router';
 import {IBackup} from '../../common/types/IBackup';
 import {GameEditorService} from './game-editor.service';
 import {EStatus} from '../../common/types/EStatus';
+import {EGameType} from '../../common/types/EGameType';
+import {GamesService} from '../games/games.service';
+import {ConsolesService} from '../../common/services/consoles.service';
+import {isDlcGame} from '../../common/logics/gameType';
 
 @Component({
   selector: 'game-editor',
   templateUrl: './game-editor.component.html',
   styleUrls: ['./game-editor.component.scss']
 })
-export class GameEditorComponent implements OnDestroy {
+export class GameEditorComponent implements OnInit, OnDestroy {
 
   public gameName = '';
-  public consoleName = '';
+  public consoleID: number | null = null;
   public isTogether = 'false';
   public status = EStatus.DONE;
   public finishDate: Date | null = new Date()
   public gameId = -1;
+  public gameType = EGameType.GAME;
+  public parentGame: IGame | undefined;
+  public baseGames: IGame[] = [];
+  public gameTypes = EGameType;
+  public statusOptions = EStatus;
+  public submitted = false;
+
+  public get parentGameError(): string {
+    if (this.gameType !== EGameType.DLC) {
+      return '';
+    }
+
+    if (!this.parentGame) {
+      return 'error.parentGameRequired';
+    }
+
+    if (this.parentGame.id === this.gameId) {
+      return 'error.parentGameIsSelf';
+    }
+
+    if (isDlcGame(this.parentGame)) {
+      return 'error.parentGameIsDlc';
+    }
+
+    return '';
+  }
+
+  private parentGameId: number | null = null;
+  private initialSnapshot = '';
 
   private subscription: Subscription = new Subscription();
 
   constructor(
     private confirmService: ConfirmService,
     private gameEditorService: GameEditorService,
-    private errorService: ErrorService,
     private activateRoute: ActivatedRoute,
-    private location: Location
+    private location: Location,
+    private gamesService: GamesService,
+    private consolesService: ConsolesService
   ) {
+    this.initialSnapshot = this.editorSnapshot();
 
     this.subscription.add(gameEditorService.gameSaveChannel.subscribe((backup: IBackup)=>{
       this.location.back();
@@ -57,12 +91,21 @@ export class GameEditorComponent implements OnDestroy {
           }
         }
 
-        this.consoleName = game.console;
+        this.consoleID = game.consoleID ?? null;
         this.gameName = game.name;
         this.isTogether = game.isTogether.toString();
         this.status = game.status;
         this.finishDate = finishDate
+        this.gameType = game.type || EGameType.GAME;
+        this.parentGameId = game.parentId || null;
+        this.resolveParentGame();
+        this.initialSnapshot = this.editorSnapshot();
       }
+    }));
+
+    this.subscription.add(gamesService.baseGamesLoadChannel.subscribe((games: IGame[])=>{
+      this.baseGames = games;
+      this.resolveParentGame();
     }));
 
     this.subscription.add(activateRoute.params.subscribe(
@@ -77,13 +120,18 @@ export class GameEditorComponent implements OnDestroy {
     ));
   }
 
+  ngOnInit(): void {
+    this.gamesService.baseGamesLoadChannel.next('');
+    this.consolesService.consolesLoadChannel.next('');
+  }
+
   ngOnDestroy(): void {
     this.subscription.unsubscribe();
   }
 
   onDelete() {
     this.confirmService.openConfirmDialog(
-      'Do you want to delete game?'
+      'confirm.deleteGame'
     ).subscribe(() => {
       if(this.confirmService.isConfirm) {
         this.gameEditorService.gameDeleteChannel.next(this.gameId)
@@ -92,37 +140,26 @@ export class GameEditorComponent implements OnDestroy {
   }
 
   onSave() {
-    if(this.gameName === '' || this.consoleName === '') {
-      this.errorService.errorChannel.next('Name or consoles is empty!');
+    this.submitted = true;
+
+    if(this.gameName === '') {
+      return;
+    }
+
+    if (this.gameType === EGameType.DLC && this.parentGameError) {
       return;
     }
 
     if(this.gameId !== -1) {
       this.confirmService.openConfirmDialog(
-        'Do you want to change game?'
+        'confirm.changeGame'
       ).subscribe(() => {
         if(this.confirmService.isConfirm) {
-          this.gameEditorService.gameSaveChannel.next({
-            id: this.gameId,
-            name: this.gameName,
-            console: this.consoleName,
-            isTogether: this.isTogether === 'true',
-            status: this.status,
-            finishDate: this.status === EStatus.DONE ? this.finishDate?.getTime() : null
-          })
+          this.gameEditorService.gameSaveChannel.next(this.getSavedGame(this.gameId))
         }
       });
     } else {
-      this.gameEditorService.gameSaveChannel.next({
-        id: 0,
-        name: this.gameName,
-        console: this.consoleName,
-        isTogether: this.isTogether === 'true',
-        status: this.status,
-        finishDate: this.status === 'Done' ?
-          this.finishDate ? this.finishDate.getTime() : null :
-          null
-      })
+      this.gameEditorService.gameSaveChannel.next(this.getSavedGame(0))
     }
   }
 
@@ -133,7 +170,70 @@ export class GameEditorComponent implements OnDestroy {
     this.status = newStatus
   }
 
+  onChangeType(newType: EGameType) {
+    this.gameType = newType;
+
+    if (newType !== EGameType.DLC) {
+      this.parentGame = undefined;
+      this.parentGameId = null;
+    }
+  }
+
+  onParentGameChange(parentGame: IGame | undefined) {
+    this.parentGame = parentGame;
+    this.parentGameId = parentGame ? parentGame.id : null;
+  }
+
   cancel() {
-    this.location.back();
+    if (!this.isDirty) {
+      this.location.back();
+      return;
+    }
+
+    this.confirmService.openConfirmDialog(
+      'confirm.discardChanges'
+    ).subscribe(() => {
+      if(this.confirmService.isConfirm) {
+        this.location.back();
+      }
+    });
+  }
+
+  private get isDirty(): boolean {
+    return this.initialSnapshot !== this.editorSnapshot();
+  }
+
+  private editorSnapshot(): string {
+    return JSON.stringify([
+      this.gameName,
+      this.consoleID,
+      this.isTogether,
+      this.status,
+      this.gameType,
+      this.parentGameId,
+      this.finishDate?.getTime() ?? null
+    ]);
+  }
+
+  private getSavedGame(id: number): IGame {
+    return {
+      id,
+      name: this.gameName,
+      consoleID: this.consoleID,
+      isTogether: this.isTogether === 'true',
+      status: this.status,
+      finishDate: this.status === EStatus.DONE ? this.finishDate?.getTime() : null,
+      type: this.gameType,
+      parentId: this.gameType === EGameType.DLC && this.parentGame ? this.parentGame.id : null
+    }
+  }
+
+  private resolveParentGame(): void {
+    if (this.parentGameId === null) {
+      this.parentGame = undefined;
+      return;
+    }
+
+    this.parentGame = this.baseGames.find((game: IGame) => game.id === this.parentGameId);
   }
 }

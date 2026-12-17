@@ -1,10 +1,11 @@
 <form class="statistic-filter">
-  <mat-form-field class="example-full-width" appearance="fill">
-    <mat-label>Common games amount limit</mat-label>
+  <mat-form-field class="statistic-filter_limit-field" appearance="fill">
+    <mat-label>{{ 'statistic.amountLimit' | tr }}</mat-label>
     <input
       matInput
       type="number"
-      placeholder="Amount limit"
+      min="0"
+      [placeholder]="'statistic.amountLimitPlaceholder' | tr"
       (change)="onChangeLimit($event)"
       [value]="consoleGamesAmountLimit.toString()"
     >

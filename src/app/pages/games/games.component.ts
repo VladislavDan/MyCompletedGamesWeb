@@ -5,6 +5,10 @@ import {GamesService} from './games.service';
 import {ICombinedGamesObject} from '../../common/types/ICombinedGamesObject';
 import {EStatus} from '../../common/types/EStatus';
 import {ActivatedRoute} from '@angular/router';
+import {GameEditorService} from '../game-editor/game-editor.service';
+import {IGame} from '../../common/types/IGame';
+import {ConsolesService} from '../../common/services/consoles.service';
+import {IConsoleItem} from '../../common/types/IConsoleItem';
 
 @Component({
   selector: 'games',
@@ -20,20 +24,45 @@ export class GamesComponent implements OnInit, OnDestroy {
     [EStatus.IN_PROGRESS]: []
   };
   public listName: EStatus = EStatus.TODO;
+  public parentId: number | null = null;
+  public parentGameName = '';
+  public consoles: IConsoleItem[] = [];
 
   private subscription: Subscription = new Subscription();
 
-  constructor(private gamesService: GamesService, private activateRoute: ActivatedRoute) {
+  constructor(
+    private gamesService: GamesService,
+    private activateRoute: ActivatedRoute,
+    private gameEditorService: GameEditorService,
+    private consolesService: ConsolesService
+  ) {
 
     this.subscription.add(activateRoute.params.subscribe(params => this.listName = params['listName']));
+
+    this.subscription.add(activateRoute.queryParams.subscribe((params) => {
+      this.parentId = params['parent'] ? Number(params['parent']) : null;
+      this.parentGameName = '';
+    }));
 
     this.subscription.add(gamesService.gamesLoadChannel.subscribe((games: ICombinedGamesObject) => {
       this.games = games;
     }));
+
+    this.subscription.add(consolesService.consolesLoadChannel.subscribe((consoles: IConsoleItem[]) => {
+      this.consoles = consoles;
+    }));
+
+    this.subscription.add(gameEditorService.gameByIDChannel.subscribe((game: IGame | undefined) => {
+      if (this.parentId !== null && game && game.id === this.parentId) {
+        this.parentGameName = game.name;
+      }
+    }));
   }
 
   ngOnInit(): void {
-    this.gamesService.gamesLoadChannel.next(null);
+    if (this.parentId !== null) {
+      this.gameEditorService.gameByIDChannel.next(this.parentId);
+    }
   }
 
   ngOnDestroy() {

@@ -25,7 +25,7 @@ export class GameEditorService {
     this.gameSaveChannel = new Channel((game: IGame) => of(game).pipe(
       switchMap((game) => this.saveGame(game)),
       catchError((error: Error) => {
-        errorService.errorChannel.next('Cannot save game');
+        errorService.errorChannel.next('error.cannotSaveGame');
         return throwError(error);
       })
     ));
@@ -33,7 +33,7 @@ export class GameEditorService {
     this.gameDeleteChannel = new Channel((gameID: number) => of(gameID).pipe(
       switchMap((gameID: number) => this.deleteGame(gameID)),
       catchError((error: Error) => {
-        errorService.errorChannel.next('Cannot delete game');
+        errorService.errorChannel.next('error.cannotDeleteGame');
         return throwError(error);
       })
     ));
@@ -43,7 +43,7 @@ export class GameEditorService {
         return this.getGameByID(gameID)
       }),
       catchError((error: Error) => {
-        errorService.errorChannel.next('Cannot get file by Id');
+        errorService.errorChannel.next('error.cannotGetGameById');
         return throwError(error);
       })
     ));
@@ -70,9 +70,12 @@ export class GameEditorService {
           const index = backup.games.findIndex((item: IGame) => {
             return item.id === game.id;
           });
-          backup.games[index] = game;
+          if (index === -1) {
+            backup.games.push(game);
+          } else {
+            backup.games[index] = {...backup.games[index], ...game};
+          }
         }
-
 
         backup.games.sort((firstGame: IGame, secondGame: IGame) => {
           if (firstGame.name < secondGame.name) {
@@ -96,11 +99,16 @@ export class GameEditorService {
         backup.games = games.filter((filteredGame: IGame) => {
           return filteredGame.id !== gameID
         });
+        backup.games.forEach((filteredGame: IGame) => {
+          if (filteredGame.parentId === gameID) {
+            filteredGame.parentId = null;
+          }
+        });
         return backup
       }),
       switchMap((backup: IBackup)=> this.localStorageService.setBackupToStorage(backup)),
       catchError((error: Error) => {
-        this.errorService.errorChannel.next('Cannot read local storage files');
+        this.errorService.errorChannel.next('error.cannotReadLocalStorage');
         return throwError(error);
       })
     )

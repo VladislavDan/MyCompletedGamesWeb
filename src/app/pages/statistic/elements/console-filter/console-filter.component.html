@@ -1,10 +1,12 @@
-<mat-grid-list cols="2" rowHeight="30px" class="console-filter">
-  <mat-grid-tile *ngFor="let console of consoles" class="console-filter_item">
+<div class="console-filter">
+  <div class="console-filter_caption">{{ 'consoles.title' | tr }}</div>
+  <div class="console-filter_items">
     <mat-checkbox
+      *ngFor="let console of consoles"
+      class="console-filter_item"
       [checked]="console.isShow"
-      (change)="onChange(console.consoleName)($event)"
-    >
-      {{console.consoleName}}
+      (change)="onChange(console)($event)">
+      {{console.displayName}}
     </mat-checkbox>
-  </mat-grid-tile>
-</mat-grid-list>
+  </div>
+</div>

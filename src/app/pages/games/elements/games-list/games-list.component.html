@@ -1,12 +1,25 @@
-<mat-list>
-  <div mat-subheader>
-    <span>
-      {{listName}} {{games[listName].length}}
-    </span>
+<div class="games-list_toolbar">
+  <div class="games-list_header">
+    <span>{{listName | statusTr}} {{games[listName].length}}</span>
   </div>
+</div>
+
+<mat-list *ngIf="games[listName].length > 0">
   <game-list-item
     *ngFor="let game of games[listName]"
     [game]="game"
-    (editGameRequest)="onEditGame($event)">
+    [consoles]="consoles"
+    [dlcCount]="dlcCountByGameID[game.id] || 0"
+    (editGameRequest)="onEditGame($event)"
+    (showDlcRequest)="onShowDlc($event)">
   </game-list-item>
 </mat-list>
+
+<div class="games-list_empty" *ngIf="games[listName].length === 0">
+  <mat-icon class="games-list_empty-icon">sports_esports</mat-icon>
+  <div class="games-list_empty-text">{{ 'games.empty' | tr }}</div>
+  <button mat-stroked-button class="games-list_empty-button" (click)="onAddGame()">
+    <mat-icon>add</mat-icon>
+    {{ 'games.addGame' | tr }}
+  </button>
+</div>

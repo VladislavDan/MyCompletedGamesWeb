@@ -1,5 +1,28 @@
-<div>
-  <input type="file" (change)="handleFileSelect($event)"/>
+<div class="local-backups">
+
+  <input #fileInput type="file" class="local-backups_file-input" (change)="handleFileSelect($event)"/>
   <a #fileBuffer></a>
-  <button mat-button (click)="onSaveFile()">Save</button>
+
+  <div class="local-backups_action">
+    <div class="local-backups_action-text">
+      <div class="local-backups_action-title">{{ 'backups.save' | tr }}</div>
+      <div class="local-backups_action-description">{{ 'backups.saveDescription' | tr }}</div>
+    </div>
+    <button mat-stroked-button (click)="onSaveFile()">
+      <mat-icon>save_alt</mat-icon>
+      {{ 'backups.save' | tr }}
+    </button>
+  </div>
+
+  <div class="local-backups_action">
+    <div class="local-backups_action-text">
+      <div class="local-backups_action-title">{{ 'backups.loadFile' | tr }}</div>
+      <div class="local-backups_action-description">{{ 'backups.loadDescription' | tr }}</div>
+    </div>
+    <button mat-stroked-button (click)="onLoadFile()">
+      <mat-icon>upload</mat-icon>
+      {{ 'backups.loadFile' | tr }}
+    </button>
+  </div>
+
 </div>

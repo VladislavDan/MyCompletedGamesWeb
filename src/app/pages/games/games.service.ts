@@ -12,11 +12,13 @@ import {Channel} from '../../../../MyTools/channel-conception/Channel';
 import {getFilteredGames} from './logics/getFilteredGames';
 import {combineGamesByStatus} from './logics/combineGamesByStatus';
 import {ICombinedGamesObject} from '../../common/types/ICombinedGamesObject';
+import {isBaseGame} from '../../common/logics/gameType';
 
 @Injectable()
 export class GamesService {
 
   public gamesLoadChannel: Channel<Filter | null, ICombinedGamesObject>;
+  public baseGamesLoadChannel: Channel<string, IGame[]>;
 
   constructor(
     private socialAuthService: SocialAuthService,
@@ -45,7 +47,21 @@ export class GamesService {
           )
         ),
         catchError((error: Error) => {
-          errorService.errorChannel.next('Cannot load games');
+          errorService.errorChannel.next('error.cannotLoadGames');
+          return throwError(error);
+        })
+      )
+    )
+
+    this.baseGamesLoadChannel = new Channel<string, IGame[]>(
+      () => of('').pipe(
+        switchMap(() => this.localStorageService.getBackupFromStorage()),
+        map((backup: IBackup) => backup.games
+          .filter((game: IGame) => isBaseGame(game))
+          .sort((firstGame: IGame, secondGame: IGame) => firstGame.name.localeCompare(secondGame.name))
+        ),
+        catchError((error: Error) => {
+          errorService.errorChannel.next('error.cannotLoadGames');
           return throwError(error);
         })
       )

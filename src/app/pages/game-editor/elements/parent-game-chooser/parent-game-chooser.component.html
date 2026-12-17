@@ -1,0 +1,20 @@
+<div class="parent-game-chooser">
+  <mat-form-field appearance="fill">
+    <mat-label>{{ 'editor.parentGame' | tr }}</mat-label>
+    <input
+      matInput
+      [value]="parentGame ? parentGame.name : searchText"
+      [placeholder]="'editor.parentGamePlaceholder' | tr"
+      (input)="onInput($event)"
+      [matAutocomplete]="auto">
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+      <mat-option *ngFor="let gameName of filteredGamesNames" [value]="gameName">
+        {{gameName}}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <button mat-icon-button *ngIf="parentGame" (click)="remove()">
+    <mat-icon>cancel</mat-icon>
+  </button>
+</div>

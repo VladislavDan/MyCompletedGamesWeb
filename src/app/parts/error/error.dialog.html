@@ -1,7 +1,7 @@
-<h3 mat-dialog-title>Error</h3>
+<h3 mat-dialog-title>{{ 'error.title' | tr }}</h3>
 <mat-dialog-content>
-  {{data.errorMessage}}
+  {{data.errorMessage | tr}}
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button mat-button mat-dialog-close>Okay</button>
+  <button mat-button mat-dialog-close>{{ 'common.ok' | tr }}</button>
 </mat-dialog-actions>

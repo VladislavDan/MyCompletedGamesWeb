@@ -20,7 +20,7 @@ export class LocalBackupsService {
         this.localStorageService.setBackupToStorage(JSON.parse(fileContent));
       }),
       catchError((error:Error) => {
-        errorService.errorChannel.next('Cannot load file');
+        errorService.errorChannel.next('error.cannotLoadFile');
         return throwError(error);
       })
     ) as Subject<any>;

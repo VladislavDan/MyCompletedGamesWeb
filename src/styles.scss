@@ -2,18 +2,58 @@
 
 @include mat-core();
 
-$theming-material-components-primary: mat-palette($mat-indigo);
-$theming-material-components-accent: mat-palette($mat-pink, A200, A100, A400);
+$app-primary: mat-palette($mat-indigo);
+$app-accent: mat-palette($mat-pink, A200, A100, A400);
+$app-warn: mat-palette($mat-red);
 
-$theming-material-components-warn: mat-palette($mat-red);
+$app-light-theme: mat-light-theme($app-primary, $app-accent, $app-warn);
+$app-dark-theme: mat-dark-theme($app-primary, $app-accent, $app-warn);
 
-$theming-material-components-theme: mat-light-theme(
-    $theming-material-components-primary,
-    $theming-material-components-accent,
-    $theming-material-components-warn
-);
+@include angular-material-theme($app-light-theme);
 
-@include angular-material-theme($theming-material-components-theme);
+html.dark-theme {
+  @include angular-material-theme($app-dark-theme);
+
+  color-scheme: dark;
+}
+
+:root {
+  --app-bg: #fafafa;
+  --app-surface: #ffffff;
+  --app-border: rgba(0, 0, 0, 0.12);
+  --app-muted: rgba(0, 0, 0, 0.54);
+  --app-text: rgba(0, 0, 0, 0.87);
+  --app-badge: #e0e0e0;
+  --app-primary: #3f51b5;
+  --app-on-primary: #ffffff;
+  --app-primary-text: #3f51b5;
+  --app-primary-soft: rgba(63, 81, 181, 0.1);
+  --app-chart-grid: #dddddd;
+  --app-chart-grid-alt: rgba(0, 0, 0, 0.05);
+  --app-error: #f44336;
+}
+
+html.dark-theme {
+  --app-bg: #303030;
+  --app-surface: #424242;
+  --app-border: rgba(255, 255, 255, 0.12);
+  --app-muted: rgba(255, 255, 255, 0.7);
+  --app-text: #ffffff;
+  --app-badge: rgba(255, 255, 255, 0.24);
+  --app-primary: #3f51b5;
+  --app-on-primary: #ffffff;
+  --app-primary-text: #9fa8da;
+  --app-primary-soft: rgba(159, 168, 218, 0.14);
+  --app-chart-grid: rgba(255, 255, 255, 0.3);
+  --app-chart-grid-alt: rgba(255, 255, 255, 0.08);
+  --app-error: #f44336;
+}
 
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}

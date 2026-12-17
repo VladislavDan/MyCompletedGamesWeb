@@ -25,7 +25,7 @@ export class GoogleAuthService {
         localStorageService.setAuthToken(authToken)
       }),
       catchError((error:Error) => {
-        errorService.errorChannel.next('Cannot connect to Google drive');
+        errorService.errorChannel.next('error.cannotConnectGoogleDrive');
         return throwError(error);
       })
     ) as Subject<string>;

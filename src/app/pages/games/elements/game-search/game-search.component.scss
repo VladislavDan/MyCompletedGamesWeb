@@ -8,24 +8,63 @@
   }
 }
 
+.parent-game-info {
+  display: flex;
+  align-items: center;
+  padding: 0 10px 10px 10px;
+  color: var(--app-muted);
+
+  mat-icon {
+    margin-right: 6px;
+  }
+}
+
+.game-search_filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--app-on-primary);
+  background-color: var(--app-primary);
+}
+
 .game-filter {
   display: flex;
   flex-direction: column;
-  padding: 10px;
+  padding: 10px 0;
 
-  &_label {
-    width: 300px;
-  }
-
-  select {
-    margin: 10px;
+  mat-form-field {
+    width: 100%;
+    margin: 5px 0;
   }
 }
 
 .game-search-container {
-  position: fixed;
-  top: 55px;
-  z-index: 1000;
-  background-color: white;
+  background-color: var(--app-surface);
   width: 100%;
+}
+
+@media (min-width: 960px) {
+  .game-search_input {
+    width: 60%;
+  }
+
+  .game-filter {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 10px;
+
+    mat-form-field {
+      width: auto;
+      max-width: 220px;
+      margin: 5px 10px 5px 0;
+    }
+  }
 }

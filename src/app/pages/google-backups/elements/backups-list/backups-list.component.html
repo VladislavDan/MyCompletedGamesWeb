@@ -4,22 +4,27 @@
 
       {{backup.createdTime | date: 'dd/MM/yyyy'}}
 
-      <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+      <button mat-icon-button [matMenuTriggerFor]="menu" [attr.aria-label]="'backups.menu' | tr">
         <mat-icon>more_vert</mat-icon>
       </button>
 
       <mat-menu #menu="matMenu">
         <button mat-menu-item (click)="onLoadBackup(backup.id)">
-          <span>Load</span>
+          <span>{{ 'backups.load' | tr }}</span>
         </button>
         <button mat-menu-item (click)="onDeleteBackup(backup.id)">
-          <span>Delete</span>
+          <span>{{ 'common.delete' | tr }}</span>
         </button>
       </mat-menu>
 
     </div>
   </mat-list-item>
-  <button mat-fab (click)="onUploadBackup()" color="primary" class="backups-list_add-backup-button">
+  <button
+    mat-fab
+    (click)="onUploadBackup()"
+    color="primary"
+    class="backups-list_add-backup-button"
+    [attr.aria-label]="'backups.upload' | tr">
     <mat-icon>add</mat-icon>
   </button>
 </mat-list>

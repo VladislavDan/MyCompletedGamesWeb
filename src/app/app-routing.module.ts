@@ -8,9 +8,11 @@ import {StatisticComponent} from './pages/statistic/statistic.component';
 import {LocalBackupsComponent} from './pages/local-backups/local-backups.component';
 import {GameEditorComponent} from './pages/game-editor/game-editor.component';
 import {GoogleAuthComponent} from './pages/google-auth/google-auth.component';
+import {ConsolesComponent} from './pages/consoles/consoles.component';
 
 const routes: Routes = [
   {path: routs.games  + '/:listName', component: GamesComponent},
+  {path: routs.consoles, component: ConsolesComponent},
   {path: routs.googleAuth, component: GoogleAuthComponent},
   {path: routs.googleBackups, component: GoogleBackupsComponent},
   {path: routs.chart, component: StatisticComponent},

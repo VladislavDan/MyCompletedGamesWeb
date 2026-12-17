@@ -1,0 +1,66 @@
+<div class="consoles">
+
+  <div class="consoles_add">
+    <mat-form-field appearance="fill">
+      <mat-label>{{ 'consoles.newName' | tr }}</mat-label>
+      <input matInput [(ngModel)]="newConsoleName">
+    </mat-form-field>
+    <button mat-button (click)="onAddConsole()">{{ 'common.add' | tr }}</button>
+  </div>
+
+  <mat-form-field appearance="fill" class="consoles_search">
+    <mat-label>{{ 'search.placeholder' | tr }}</mat-label>
+    <input matInput [(ngModel)]="searchText" (ngModelChange)="onSearchChange()">
+  </mat-form-field>
+
+  <mat-list class="consoles_list">
+    <mat-list-item *ngFor="let consoleItem of consoles">
+
+      <mat-form-field
+        appearance="fill"
+        class="consoles_rename"
+        *ngIf="renamedConsoleID === consoleItem.id; else consoleName">
+        <mat-label>{{ 'consoles.newName' | tr }}</mat-label>
+        <input matInput [(ngModel)]="renamedConsoleNewName">
+      </mat-form-field>
+
+      <ng-template #consoleName>
+        <span class="consoles_name">{{getConsoleLabel(consoleItem)}}</span>
+      </ng-template>
+
+      <span class="consoles_count">{{consoleItem.gamesCount}} {{ 'common.games' | tr }}</span>
+
+      <span class="consoles_actions">
+        <ng-container *ngIf="renamedConsoleID === consoleItem.id; else renameActions">
+          <button mat-icon-button (click)="onSaveRename(consoleItem.id)">
+            <mat-icon>check</mat-icon>
+          </button>
+          <button mat-icon-button (click)="onCancelRename()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </ng-container>
+
+        <ng-template #renameActions>
+          <button
+            mat-icon-button
+            *ngIf="consoleItem.name"
+            (click)="onStartRename(consoleItem)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            *ngIf="consoleItem.name"
+            (click)="onDeleteConsole(consoleItem.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </ng-template>
+      </span>
+
+    </mat-list-item>
+  </mat-list>
+
+  <div class="consoles_empty" *ngIf="consoles.length === 0">
+    {{ 'consoles.empty' | tr }}
+  </div>
+
+</div>

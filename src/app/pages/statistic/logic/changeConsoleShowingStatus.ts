@@ -1,11 +1,11 @@
 import {IConsoleShowingStatus} from "../../../common/types/IConsoleShowingStatus";
 
 export const changeConsoleShowingStatus = (
-  showedConsoles: string[],
+  showedConsoles: number[],
   consoleShowingStatus: IConsoleShowingStatus
-): string[] => {
-  const changingConsoleName = consoleShowingStatus.consoleName;
-  const changingConsoleIndex = showedConsoles.indexOf(changingConsoleName)
+): number[] => {
+  const changingConsoleID = consoleShowingStatus.consoleID;
+  const changingConsoleIndex = showedConsoles.indexOf(changingConsoleID)
 
   if(changingConsoleIndex > -1) {
     if(!consoleShowingStatus.isShow) {
@@ -13,7 +13,7 @@ export const changeConsoleShowingStatus = (
     }
   } else {
     if(consoleShowingStatus.isShow) {
-      showedConsoles.push(changingConsoleName);
+      showedConsoles.push(changingConsoleID);
     }
   }
   return showedConsoles;

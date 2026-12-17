@@ -1,16 +1,25 @@
-<div class="chart-container">
-  <statistic-chart
-    *ngIf="chartData.length > 0"
-    [results]="chartData"
-    [consoleGamesAmountLimit]="consoleGamesAmountLimit"
-    [chartHeight]="chartHeight"
-    [chartWidth]="chartWidth"
-  ></statistic-chart>
+<div class="statistic-page">
   <statistic-filter
+    class="statistic-card"
     (changeLimit)="onChangeGamesAmountLimit($event)"
     [consoleGamesAmountLimit]="consoleGamesAmountLimit"
     [consoles]="consolesShowingStatus"
     (checkedConsole)="onChangeShowingConsoleStatus($event)"
   >
   </statistic-filter>
+
+  <div class="statistic-card statistic-card_chart">
+    <div class="chart-container" #chartContainer>
+      <statistic-chart
+        *ngIf="chartData.length > 0"
+        [results]="chartData"
+        [consoleGamesAmountLimit]="consoleGamesAmountLimit"
+        [chartWidth]="chartWidth"
+      ></statistic-chart>
+      <div class="chart-empty" *ngIf="chartData.length === 0">
+        <mat-icon class="chart-empty_icon">bar_chart</mat-icon>
+        <span>{{ 'statistic.empty' | tr }}</span>
+      </div>
+    </div>
+  </div>
 </div>

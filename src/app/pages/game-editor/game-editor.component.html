@@ -4,43 +4,69 @@
     <mat-icon>close</mat-icon>
   </button>
 
-  <mat-form-field appearance="fill">
-    <mat-label>Game name</mat-label>
-    <input matInput [(ngModel)]="gameName">
-  </mat-form-field>
+  <div class="game-editor_group">
+    <mat-form-field appearance="fill">
+      <mat-label>{{ 'editor.gameName' | tr }}</mat-label>
+      <input matInput [(ngModel)]="gameName">
+      <mat-error *ngIf="submitted && gameName === ''">{{ 'error.gameNameEmpty' | tr }}</mat-error>
+    </mat-form-field>
 
+    <console-chooser [(consoleID)]="consoleID"></console-chooser>
 
-  <console-chooser [(consoleName)]="consoleName"></console-chooser>
+    <mat-form-field appearance="fill">
+      <mat-label>{{ 'editor.type' | tr }}</mat-label>
+      <select matNativeControl required [ngModel]="gameType" (ngModelChange)="onChangeType($event)">
+        <option [value]="gameTypes.GAME">{{ 'type.game' | tr }}</option>
+        <option [value]="gameTypes.DLC">{{ 'type.dlc' | tr }}</option>
+      </select>
+    </mat-form-field>
 
-  <mat-form-field>
-    <select matNativeControl required [(ngModel)]="isTogether">
-      <option value="true">together</option>
-      <option value="false">only me</option>
-    </select>
-  </mat-form-field>
+    <ng-container *ngIf="gameType === gameTypes.DLC">
+      <parent-game-chooser
+        [games]="baseGames"
+        [parentGame]="parentGame"
+        (parentGameChange)="onParentGameChange($event)">
+      </parent-game-chooser>
+      <div class="game-editor_parent-error" *ngIf="submitted && parentGameError">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ parentGameError | tr }}</span>
+      </div>
+    </ng-container>
+  </div>
 
-  <mat-form-field>
-    <select matNativeControl required [(ngModel)]="status" (ngModelChange)="onChangeStatus($event)">
-      <option value="Done">Done</option>
-      <option value="In Progress">In Progress</option>
-      <option value="To Do">To Do</option>
-      <option value="Abandoned">Abandoned</option>
-    </select>
-  </mat-form-field>
+  <div class="game-editor_group">
+    <mat-form-field appearance="fill">
+      <mat-label>{{ 'editor.together' | tr }}</mat-label>
+      <select matNativeControl required [(ngModel)]="isTogether">
+        <option value="true">{{ 'search.together' | tr }}</option>
+        <option value="false">{{ 'search.onlyMe' | tr }}</option>
+      </select>
+    </mat-form-field>
 
-  <mat-form-field appearance="fill" *ngIf="status === 'Done'">
-    <mat-label>Choose a finish date</mat-label>
-    <input matInput
-           [matDatepicker]="picker"
-           [(ngModel)]="finishDate"
-    >
-    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-    <mat-datepicker #picker></mat-datepicker>
-  </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>{{ 'editor.status' | tr }}</mat-label>
+      <select matNativeControl required [(ngModel)]="status" (ngModelChange)="onChangeStatus($event)">
+        <option [value]="statusOptions.DONE">{{ 'status.done' | tr }}</option>
+        <option [value]="statusOptions.IN_PROGRESS">{{ 'status.inProgress' | tr }}</option>
+        <option [value]="statusOptions.TODO">{{ 'status.toDo' | tr }}</option>
+        <option [value]="statusOptions.ABANDONED">{{ 'status.abandoned' | tr }}</option>
+      </select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" *ngIf="status === 'Done'">
+      <mat-label>{{ 'editor.finishDate' | tr }}</mat-label>
+      <input matInput
+             [matDatepicker]="picker"
+             [(ngModel)]="finishDate"
+      >
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
 
   <div class="game-editor_buttons">
-    <button mat-button (click)="onSave()">Save</button>
-    <button mat-button *ngIf="gameId !== -1" (click)="onDelete()">Delete</button>
+    <button mat-button (click)="onSave()">{{ 'common.save' | tr }}</button>
+    <button mat-button *ngIf="gameId !== -1" (click)="onDelete()">{{ 'editor.delete' | tr }}</button>
   </div>
 
 </div>

@@ -1,2 +1,10 @@
-<game-search></game-search>
-<games-list [games]="games" [listName]="listName"></games-list>
+<game-search
+  [parentId]="parentId"
+  [parentGameName]="parentGameName">
+</game-search>
+<games-list
+  [games]="games"
+  [listName]="listName"
+  [parentId]="parentId"
+  [consoles]="consoles">
+</games-list>

@@ -60,14 +60,19 @@
   .label {
     font-size: 12px;
     font-weight: normal;
+    fill: var(--app-text);
+  }
+
+  .tick text {
+    fill: var(--app-muted);
   }
 
   .tooltip-anchor {
-    fill: rgb(0, 0, 0);
+    fill: var(--app-muted);
   }
 
   .gridline-path {
-    stroke: #ddd;
+    stroke: var(--app-chart-grid);
     stroke-width: 1;
     fill: none;
   }
@@ -79,8 +84,14 @@
 
     &.odd {
       rect {
-        fill: rgba(0, 0, 0, 0.05);
+        fill: var(--app-chart-grid-alt);
       }
     }
+  }
+}
+
+.statistic-limit-line {
+  rect {
+    fill: var(--app-error);
   }
 }

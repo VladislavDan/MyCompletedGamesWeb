@@ -6,8 +6,8 @@
   align-items: center;
 
   &_button {
-    color: #fafafa;
-    background-color: #3f51b5;
+    color: var(--app-on-primary);
+    background-color: var(--app-primary);
     height: 35px;
   }
 }

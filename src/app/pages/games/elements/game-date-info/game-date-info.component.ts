@@ -13,7 +13,7 @@ export class GameDateInfoComponent {
 
   @Input()
   public game: IGame = {
-    console: '',
+    consoleID: null,
     id: -1,
     isTogether: true,
     name: '',

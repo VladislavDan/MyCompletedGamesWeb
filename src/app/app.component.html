@@ -1,35 +1,46 @@
-<mat-toolbar class="app-title">
+<div class="app-shell">
+  <mat-toolbar class="app-title">
 
-  <div class="title">
-    <button mat-icon-button (click)="navigationMenu.toggle()">
-      <mat-icon>menu</mat-icon>
-    </button>
+    <div class="title">
+      <button mat-icon-button (click)="navigationMenu.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
 
-    <span>{{screenLabel}}</span>
-  </div>
-
-  <button mat-icon-button *ngIf="isGameScreen" (click)="onClickAdd()">
-    <mat-icon>add</mat-icon>
-  </button>
-</mat-toolbar>
-
-<mat-sidenav-container class="example-container">
-  <mat-sidenav #navigationMenu class="navigation-sidebar">
-    <navigation-menu></navigation-menu>
-  </mat-sidenav>
-
-  <mat-sidenav-content class="navigation-content" [ngClass]="{'navigation-content-games':isGameScreen}">
-    <div
-      class="screen-container"
-      [ngStyle]="{
-          'height': initializationDataService.windowHeight + 'px',
-          'width': initializationDataService.windowWidth + 'px'
-       }"
-    >
-      <router-outlet></router-outlet>
+      <span>{{screenLabel}}</span>
     </div>
-  </mat-sidenav-content>
-</mat-sidenav-container>
+
+    <div class="toolbar-actions">
+      <button mat-icon-button *ngIf="isGameScreen" (click)="onClickAdd()">
+        <mat-icon>add</mat-icon>
+      </button>
+
+      <button
+        mat-icon-button
+        (click)="onToggleTheme()"
+        [attr.aria-label]="themeToggleLabel"
+        [title]="themeToggleLabel"
+      >
+        <mat-icon>{{themeService.isDark ? 'light_mode' : 'dark_mode'}}</mat-icon>
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <mat-sidenav-container class="app-container">
+    <mat-sidenav
+      #navigationMenu
+      class="navigation-sidebar"
+      [mode]="isMobile ? 'over' : 'side'"
+    >
+      <navigation-menu></navigation-menu>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="navigation-content">
+      <div class="screen-container">
+        <router-outlet></router-outlet>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
 
 <error>
 </error>

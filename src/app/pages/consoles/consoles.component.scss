@@ -1,0 +1,50 @@
+.consoles {
+  padding: 10px;
+}
+
+.consoles_add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.consoles_search {
+  width: 100%;
+}
+
+.consoles_list {
+  mat-list-item {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.consoles_name {
+  flex: 1;
+  font-size: 16px;
+}
+
+.consoles_rename {
+  flex: 1;
+}
+
+.consoles_count {
+  margin-right: 10px;
+  color: var(--app-muted);
+  white-space: nowrap;
+}
+
+.consoles_actions {
+  display: flex;
+  align-items: center;
+}
+
+.consoles_empty {
+  padding: 20px 10px;
+  text-align: center;
+  color: var(--app-muted);
+}

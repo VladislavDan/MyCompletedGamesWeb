@@ -5,9 +5,11 @@ import {map, tap} from "rxjs/operators";
 import {IBackup} from "../../common/types/IBackup";
 import {ChartData} from "../../common/types/ChartData";
 import {getChartData} from "./logic/getChartData";
-import {getConsoles} from "./logic/getConsoles";
-import {consolesNamesToShowingStatus} from "./logic/consolesNamesToShowingStatus";
+import {consolesFromBackup} from "./logic/consolesFromBackup";
+import {consolesToShowingStatus} from "./logic/consolesToShowingStatus";
 import {IConsoleShowingStatus} from "../../common/types/IConsoleShowingStatus";
+import {IConsole} from "../../common/types/IConsole";
+import {NULL_CONSOLE_ID} from "../../common/logics/consoles";
 import {changeConsoleShowingStatus} from "./logic/changeConsoleShowingStatus";
 import {filteredGamesByShowedConsoles} from "./logic/filteredChartDataByShowedConsoles";
 import {IGame} from "../../common/types/IGame";
@@ -64,8 +66,8 @@ export class StatisticService {
       () => storageService.getBackupFromStorage().pipe(
         map((backup: IBackup) => {
           const showedConsoles = backup.setup?.statisticSetup.showedConsolesInStatistic;
-          const consoles = getConsoles(backup.games);
-          return consolesNamesToShowingStatus(consoles, showedConsoles || [])
+          const consoles = consolesFromBackup(backup);
+          return consolesToShowingStatus(consoles, showedConsoles || [])
         })
       )
     )
@@ -74,10 +76,12 @@ export class StatisticService {
       () => storageService.getBackupFromStorage().pipe(
         map((backup: IBackup) => {
           const showedConsoles = backup.setup?.statisticSetup.showedConsolesInStatistic;
-          return filteredGamesByShowedConsoles(backup.games, showedConsoles || []);
-        }),
-        map((games: IGame[]) => {
-          const consoles = getConsoles(games);
+          const games = filteredGamesByShowedConsoles(backup.games, showedConsoles || []);
+          const showedConsoleIDs = [...new Set<number>(
+            games.map((game: IGame) => game.consoleID ?? NULL_CONSOLE_ID)
+          )];
+          const consoles = consolesFromBackup(backup)
+            .filter((consoleItem: IConsole) => showedConsoleIDs.includes(consoleItem.id));
           return getChartData(games, consoles);
         })
       )

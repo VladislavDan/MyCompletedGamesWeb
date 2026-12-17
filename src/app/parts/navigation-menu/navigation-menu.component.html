@@ -1,25 +1,79 @@
-<div>
-  <mat-selection-list [multiple]="false">
-    <mat-list-option (click)="openDoneGamesScreen()">
-      Completed Games
-    </mat-list-option>
-    <mat-list-option (click)="openToDoScreen()">
-      To Do Games
-    </mat-list-option>
-    <mat-list-option (click)="openInProgressScreen()">
-      Games In Progress
-    </mat-list-option>
-    <mat-list-option (click)="openAbandonedScreen()">
-      Abandoned Games
-    </mat-list-option>
-    <mat-list-option (click)="openGoogleBackupsScreen()">
-      Google Drive Backups
-    </mat-list-option>
-    <mat-list-option (click)="openLocalBackupsScreen()">
-      Local File Backups
-    </mat-list-option>
-    <mat-list-option (click)="openChartScreen()">
-      Chart
-    </mat-list-option>
-  </mat-selection-list>
-</div>
+<mat-nav-list class="navigation-menu">
+  <div class="navigation-menu_group-title">{{ 'nav.group.games' | tr }}</div>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.games, statuses.DONE]">
+    <mat-icon matListIcon>check_circle</mat-icon>
+    <span>{{ 'nav.done' | tr }}</span>
+  </a>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.games, statuses.TODO]">
+    <mat-icon matListIcon>schedule</mat-icon>
+    <span>{{ 'nav.toDo' | tr }}</span>
+  </a>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.games, statuses.IN_PROGRESS]">
+    <mat-icon matListIcon>directions_run</mat-icon>
+    <span>{{ 'nav.inProgress' | tr }}</span>
+  </a>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.games, statuses.ABANDONED]">
+    <mat-icon matListIcon>close</mat-icon>
+    <span>{{ 'nav.abandoned' | tr }}</span>
+  </a>
+
+  <div class="navigation-menu_group-title">{{ 'nav.group.management' | tr }}</div>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.consoles]">
+    <mat-icon matListIcon>videogame_asset</mat-icon>
+    <span>{{ 'nav.consoles' | tr }}</span>
+  </a>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.chart]">
+    <mat-icon matListIcon>bar_chart</mat-icon>
+    <span>{{ 'nav.chart' | tr }}</span>
+  </a>
+
+  <div class="navigation-menu_group-title">{{ 'nav.group.backups' | tr }}</div>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.googleAuth]">
+    <mat-icon matListIcon>cloud</mat-icon>
+    <span>{{ 'nav.googleBackups' | tr }}</span>
+  </a>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.localBackups]">
+    <mat-icon matListIcon>save</mat-icon>
+    <span>{{ 'nav.localBackups' | tr }}</span>
+  </a>
+</mat-nav-list>

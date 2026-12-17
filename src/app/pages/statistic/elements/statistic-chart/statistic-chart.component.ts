@@ -24,8 +24,6 @@ export class StatisticChartComponent extends BaseChartComponent {
   @Input()
   public consoleGamesAmountLimit: number = 0;
   @Input()
-  public chartHeight: number = 0;
-  @Input()
   public chartWidth: number = 0;
 
   public yAxisLabel: string = '';

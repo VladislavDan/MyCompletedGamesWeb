@@ -5,6 +5,7 @@ import {IBackup} from '../types/IBackup';
 import {IGame} from '../types/IGame';
 import {DataBaseService} from './data-base-service';
 import {EStatus} from '../types/EStatus';
+import {normalizeBackup} from '../logics/normalizeBackup';
 
 @Injectable()
 export class LocalStorageService {
@@ -19,18 +20,19 @@ export class LocalStorageService {
     return from((async () => {
       const backup = await this.dataBaseService.get<IBackup>(this.gamesLocalStorageID);
       if(backup) {
-        return backup;
+        return normalizeBackup(backup);
       } else {
-        return {
+        return normalizeBackup({
           dateChanged: new Date().toString(),
           games: []
-        }
+        });
       }
     })());
   }
 
   public setBackupToStorage(backup: IBackup): Observable<IBackup> {
     return from((async () => {
+      normalizeBackup(backup);
       backup.games.forEach((game: IGame) => {
         if(!game.status) {
           game.status = EStatus.DONE

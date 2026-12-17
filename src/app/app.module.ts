@@ -1,4 +1,4 @@
-import {NgModule} from '@angular/core';
+import {LOCALE_ID, NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {MatTabsModule} from '@angular/material/tabs';
@@ -6,6 +6,8 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {SocialAuthService, SocialLoginModule} from 'angularx-social-login';
 import {MatListModule} from '@angular/material/list';
+import {registerLocaleData} from '@angular/common';
+import ruLocale from '@angular/common/locales/ru';
 
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
@@ -27,7 +29,7 @@ import {ConfirmDialog} from './parts/confirm/confirm.dialog';
 import {ConfirmService} from './parts/confirm/confirm.service';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatInputModule} from '@angular/material/input';
-import {MatChipsModule} from '@angular/material/chips';
+import {MatSelectModule} from '@angular/material/select';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {GameEditorComponent} from './pages/game-editor/game-editor.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -63,12 +65,18 @@ import {
 } from './pages/statistic/elements/amount-games-limit-line/amount-games-limit-line.component';
 import {StatisticFilterComponent} from './pages/statistic/elements/statistic-filter/statistic-filter.component';
 import {StatisticService} from './pages/statistic/statistic.service';
-import {MatGridListModule} from '@angular/material/grid-list';
 import {ConsoleFilterComponent} from './pages/statistic/elements/console-filter/console-filter.component';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {ServiceWorkerModule} from '@angular/service-worker';
 import {environment} from '../environments/environment';
 import {HttpClientModule} from '@angular/common/http';
+import {TranslatePipe, StatusTranslatePipe} from './common/i18n/translate.pipe';
+import {ConsolesService} from './common/services/consoles.service';
+import {ConsolesComponent} from './pages/consoles/consoles.component';
+import {ParentGameChooserComponent} from './pages/game-editor/elements/parent-game-chooser/parent-game-chooser.component';
+import {ThemeService} from './common/services/theme.service';
+
+registerLocaleData(ruLocale);
 
 export const MY_FORMATS: MatDateFormats = {
   ...MAT_NATIVE_DATE_FORMATS,
@@ -108,7 +116,11 @@ export const MY_FORMATS: MatDateFormats = {
     GameAmountChartsBarComponent,
     AmountGamesLimitLineComponent,
     StatisticFilterComponent,
-    ConsoleFilterComponent
+    ConsoleFilterComponent,
+    TranslatePipe,
+    StatusTranslatePipe,
+    ConsolesComponent,
+    ParentGameChooserComponent
   ],
   imports: [
     BrowserModule,
@@ -119,7 +131,6 @@ export const MY_FORMATS: MatDateFormats = {
     MatDialogModule,
     MatFormFieldModule,
     MatListModule,
-    MatGridListModule,
     MatCheckboxModule,
     MatMenuModule,
     MatIconModule,
@@ -128,7 +139,7 @@ export const MY_FORMATS: MatDateFormats = {
     MatDatepickerModule,
     MatNativeDateModule,
     MatInputModule,
-    MatChipsModule,
+    MatSelectModule,
     MatAutocompleteModule,
     MatToolbarModule,
     MatSidenavModule,
@@ -159,7 +170,10 @@ export const MY_FORMATS: MatDateFormats = {
     SocialAuthService,
     DataBaseService,
     StatisticService,
+    ConsolesService,
+    ThemeService,
     {provide: MAT_DATE_FORMATS, useValue: MY_FORMATS},
+    {provide: LOCALE_ID, useValue: 'ru'},
   ],
   bootstrap: [AppComponent]
 })

@@ -43,7 +43,7 @@ export class GoogleBackupsService {
       tap(() => spinnerService.spinnerCounterChannel.next(-1)),
       catchError((error: Error) => {
         spinnerService.spinnerCounterChannel.next(-1);
-        errorService.errorChannel.next('Cannot load backups files names');
+        errorService.errorChannel.next('error.cannotLoadBackupsNames');
         return throwError(error);
       })
     ) as Subject<any>;
@@ -54,7 +54,7 @@ export class GoogleBackupsService {
       tap(() => spinnerService.spinnerCounterChannel.next(-1)),
       catchError((error: Error) => {
         spinnerService.spinnerCounterChannel.next(-1);
-        errorService.errorChannel.next('Cannot load backup file');
+        errorService.errorChannel.next('error.cannotLoadBackupFile');
         return throwError(error);
       })
     ) as Subject<any>;
@@ -66,7 +66,7 @@ export class GoogleBackupsService {
       tap(() => spinnerService.spinnerCounterChannel.next(-1)),
       catchError((error: Error) => {
         spinnerService.spinnerCounterChannel.next(-1);
-        errorService.errorChannel.next('Cannot upload backup files');
+        errorService.errorChannel.next('error.cannotUploadBackup');
         return throwError(error);
       })
     );
@@ -80,7 +80,7 @@ export class GoogleBackupsService {
       tap(() => spinnerService.spinnerCounterChannel.next(-1)),
       catchError((error: Error) => {
         spinnerService.spinnerCounterChannel.next(-1);
-        errorService.errorChannel.next('Cannot delete backup file');
+        errorService.errorChannel.next('error.cannotDeleteBackup');
         return throwError(error);
       })
     );
@@ -151,11 +151,16 @@ export class GoogleBackupsService {
         }
       )),
       tap((result: AjaxResponse) => {
-        const backup: IBackup = result.response as IBackup
-        backup.games = backup.games.map((game) => {
-          game.id = Number(game.id);
-          return game;
-        })
+        const backup: IBackup = result.response as IBackup;
+        if (backup && !Array.isArray(backup.games)) {
+          backup.games = [];
+        }
+        if (backup) {
+          backup.games = backup.games.map((game) => {
+            game.id = Number(game.id);
+            return game;
+          });
+        }
         this.localStorageService.setBackupToStorage(result.response)
       })
     );

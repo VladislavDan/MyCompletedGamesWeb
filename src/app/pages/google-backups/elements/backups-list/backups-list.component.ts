@@ -24,7 +24,7 @@ export class BackupsListComponent {
 
   onLoadBackup(backupID: string) {
     this.confirmService.openConfirmDialog(
-      'Do you want to make this action it can erase your unsaved games?'
+        'backups.confirmLoadGoogle'
     ).subscribe(() => {
       if(this.confirmService.isConfirm){
         this.backupsService.backupLoadChannel.next(backupID)
@@ -38,7 +38,7 @@ export class BackupsListComponent {
 
   onDeleteBackup(backupID: string) {
     this.confirmService.openConfirmDialog(
-      'Do you want to make this action you can lose your backup?'
+        'backups.confirmDeleteGoogle'
     ).subscribe(() => {
       if(this.confirmService.isConfirm){
         this.backupsService.backupDeleteChannel.next(backupID)

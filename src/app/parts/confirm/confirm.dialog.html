@@ -1,9 +1,9 @@
 <mat-dialog-content>
-  {{confirmMessage}}
+  {{confirmMessage | tr}}
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button mat-button (click)="onClickNo()" mat-dialog-close>No</button>
+  <button mat-button (click)="onClickNo()" mat-dialog-close>{{ 'common.no' | tr }}</button>
 </mat-dialog-actions>
 <mat-dialog-actions>
-  <button mat-button (click)="onClickYes()" mat-dialog-close>Yes</button>
+  <button mat-button (click)="onClickYes()" mat-dialog-close>{{ 'common.yes' | tr }}</button>
 </mat-dialog-actions>

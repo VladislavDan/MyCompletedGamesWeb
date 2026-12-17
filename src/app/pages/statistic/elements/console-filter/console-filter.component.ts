@@ -15,10 +15,11 @@ export class ConsoleFilterComponent {
   @Output()
   public checkedConsole: EventEmitter<IConsoleShowingStatus> = new EventEmitter()
 
-  onChange = (consoleName: string) => (event: MatCheckboxChange) => {
+  onChange = (console: IConsoleShowingStatus) => (event: MatCheckboxChange) => {
     this.checkedConsole.emit({
       isShow: event.checked,
-      consoleName
+      consoleID: console.consoleID,
+      displayName: console.displayName
     })
   }
 }

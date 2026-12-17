@@ -1,15 +1,37 @@
 <mat-list-item class="game-list-item">
-  <together-icon mat-list-icon [isTogether]="game.isTogether"></together-icon>
-  <div mat-line>
-    {{game.name}}
+  <div mat-line class="game-list-item_line game-list-item_title">
+    <span class="game-list-item_name">{{game.name}}</span>
+    <span class="game-list-item_dlc-badge" *ngIf="isDlc">{{ 'game.dlc' | tr }}</span>
   </div>
-  <div mat-line>{{game.console}}</div>
-  <div mat-line>
+
+  <div mat-line class="game-list-item_line game-list-item_console">
+    <mat-icon class="game-list-item_console-icon">videogame_asset</mat-icon>
+    <span class="game-list-item_console-name">{{consoleName || ('consoles.noConsole' | tr)}}</span>
+  </div>
+
+  <div mat-line class="game-list-item_line game-list-item_meta">
+    <status-component [status]="game.status"></status-component>
+    <span
+      class="game-list-item_together"
+      [class.game-list-item_together_me]="!game.isTogether"
+      [attr.title]="togetherLabel">
+      <together-icon [isTogether]="game.isTogether"></together-icon>
+      <span class="game-list-item_together-label">{{togetherLabel}}</span>
+    </span>
+  </div>
+
+  <div mat-line class="game-list-item_line game-list-item_date">
     <game-date-info [game]="game"></game-date-info>
   </div>
-  <div mat-line>
-    <status-component [status]="game.status"></status-component>
-  </div>
+
+  <button
+    mat-stroked-button
+    class="game-list-item_dlc-button"
+    *ngIf="!isDlc && dlcCount > 0"
+    (click)="onShowDlc(game.id)">
+    <mat-icon>extension</mat-icon>
+    <span>{{dlcCount}}</span>
+  </button>
   <button mat-icon-button (click)="onEditGame(game.id)">
     <mat-icon>edit</mat-icon>
   </button>

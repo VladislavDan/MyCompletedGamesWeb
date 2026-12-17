@@ -1,1 +1,49 @@
+.local-backups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+  padding: 16px;
 
+  &_file-input {
+    display: none;
+  }
+
+  &_action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    background-color: var(--app-surface);
+
+    &-text {
+      min-width: 0;
+    }
+
+    &-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--app-text);
+    }
+
+    &-description {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--app-muted);
+    }
+  }
+}
+
+@media (max-width: 599px) {
+  .local-backups_action {
+    flex-direction: column;
+    align-items: stretch;
+
+    button {
+      width: 100%;
+    }
+  }
+}

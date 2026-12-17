@@ -1,8 +1,19 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  Input,
+  OnChanges,
+  OnDestroy,
+  SimpleChanges
+} from '@angular/core';
+import {Subscription} from 'rxjs';
 
 import {GamesService} from '../../games.service';
-import {InitializationDataService} from '../../../../common/services/initialization-data.service';
+import {ConsolesService} from '../../../../common/services/consoles.service';
 import {Filter} from '../../../../common/types/Filter';
+import {IConsoleItem} from '../../../../common/types/IConsoleItem';
+import {emptyFilter, getGamesFilter} from '../../logics/getGamesFilter';
 
 @Component({
   selector: 'game-search',
@@ -10,25 +21,67 @@ import {Filter} from '../../../../common/types/Filter';
   styleUrls: ['./game-search.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class GameSearchComponent {
+export class GameSearchComponent implements OnChanges, OnDestroy {
 
-  public filter: Filter = {
-    searchText: '',
-    together: 'none',
-    console: 'none',
-    status: 'none'
-  };
+  public filter: Filter = {...emptyFilter};
 
-  public consolesNames: string[] = [];
+  @Input()
+  public parentId: number | null = null;
+
+  @Input()
+  public parentGameName = '';
+
+  public consoles: IConsoleItem[] = [];
+
+  private subscription: Subscription = new Subscription();
 
   constructor(
     private gamesService: GamesService,
-    private initializationDataService: InitializationDataService
+    private consolesService: ConsolesService,
+    private changeDetectorRef: ChangeDetectorRef
   ) {
-      this.consolesNames = initializationDataService.allConsolesName
+    this.subscription.add(
+      consolesService.consolesLoadChannel.subscribe((consoles: IConsoleItem[]) => {
+        this.consoles = consoles.filter((consoleItem: IConsoleItem) => consoleItem.name !== '');
+        this.changeDetectorRef.markForCheck();
+      })
+    );
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['parentId']) {
+      this.consolesService.consolesLoadChannel.next('');
+      this.onChangedFilter();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 
   onChangedFilter() {
-    this.gamesService.gamesLoadChannel.next(this.filter);
+    this.gamesService.gamesLoadChannel.next(getGamesFilter(this.filter, this.parentId));
+  }
+
+  public get activeFiltersCount(): number {
+    let count = 0;
+
+    if (this.filter.together !== 'none') {
+      count++;
+    }
+
+    if (this.filter.consoleID !== 'none') {
+      count++;
+    }
+
+    if (this.filter.status !== 'none') {
+      count++;
+    }
+
+    if (this.filter.type && this.filter.type !== 'none') {
+      count++;
+    }
+
+    return count;
   }
 }

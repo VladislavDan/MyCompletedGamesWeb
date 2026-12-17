@@ -1,13 +1,11 @@
 import {Injectable} from '@angular/core';
 
-import {IGame} from '../types/IGame';
 import {LocalStorageService} from './local-storage.service';
 import {IBackup} from '../types/IBackup';
 
 @Injectable()
 export class InitializationDataService {
 
-  public allConsolesName: string[] = [];
   public countOfGames: number = 0;
   public windowHeight = 0;
   public windowWidth = 0;
@@ -16,11 +14,6 @@ export class InitializationDataService {
 
     this.localStorageService.getBackupFromStorage().subscribe((backup: IBackup) => {
       this.countOfGames = backup.games.length;
-      backup.games.forEach((game: IGame) => {
-        if (!this.allConsolesName.includes(game.console)) {
-          this.allConsolesName.push(game.console)
-        }
-      });
     });
   }
 }

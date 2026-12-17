@@ -4,12 +4,46 @@
   padding: 20px;
 }
 
+.game-editor_group {
+  display: flex;
+  flex-direction: column;
+
+  & + & {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--app-border);
+  }
+}
+
+.game-editor_parent-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--app-error);
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
 .game-editor_buttons {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
   display: flex;
   justify-content: space-around;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 0;
+  background-color: var(--app-bg);
+  border-top: 1px solid var(--app-border);
 }
 
 .game-editor_close-button {
   align-self: flex-end;
-  margin-bottom: 30px;
+  margin-bottom: 16px;
 }

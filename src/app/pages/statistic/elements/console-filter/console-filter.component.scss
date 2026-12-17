@@ -1,8 +1,20 @@
 .console-filter {
-  .console-filter_item {
-    .mat-grid-tile-content {
-      display: flex;
-      justify-content: flex-start !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .console-filter_caption {
+    font-size: 12px;
+    color: var(--app-muted);
+  }
+
+  .console-filter_items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+
+    .console-filter_item {
+      margin: 0;
     }
   }
 }
