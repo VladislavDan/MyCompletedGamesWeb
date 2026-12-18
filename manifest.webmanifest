@@ -1,6 +1,9 @@
 {
-  "name": "MyCompletedGamesWeb",
-  "short_name": "MyCompletedGamesWeb",
+  "name": "Мои пройденные игры",
+  "short_name": "Игры",
+  "lang": "ru",
+  "dir": "ltr",
+  "description": "Учёт пройденных компьютерных и консольных игр",
   "theme_color": "#1976d2",
   "background_color": "#fafafa",
   "display": "standalone",
