@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1797585874171,
+  "timestamp": 1798739810327,
   "index": "https://vladislavdan.github.io/MyCompletedGamesWeb/index.html",
   "assetGroups": [
     {
@@ -13,7 +13,7 @@
       "urls": [
         "https://vladislavdan.github.io/MyCompletedGamesWeb/favicon.ico",
         "https://vladislavdan.github.io/MyCompletedGamesWeb/index.html",
-        "https://vladislavdan.github.io/MyCompletedGamesWeb/main.cc48476cae38a389.js",
+        "https://vladislavdan.github.io/MyCompletedGamesWeb/main.00cf51f02630cef0.js",
         "https://vladislavdan.github.io/MyCompletedGamesWeb/manifest.webmanifest",
         "https://vladislavdan.github.io/MyCompletedGamesWeb/polyfills.3d12f77c611a65a2.js",
         "https://vladislavdan.github.io/MyCompletedGamesWeb/runtime.2499d46c3bdd4f5b.js",
@@ -29,6 +29,7 @@
         "ignoreVary": true
       },
       "urls": [
+        "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/app-icon.svg",
         "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-128x128.png",
         "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-144x144.png",
         "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-152x152.png",
@@ -43,17 +44,18 @@
   ],
   "dataGroups": [],
   "hashTable": {
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-128x128.png": "dae3b6ed49bdaf4327b92531d4b5b4a5d30c7532",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-144x144.png": "b0bd89982e08f9bd2b642928f5391915b74799a7",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-152x152.png": "7479a9477815dfd9668d60f8b3b2fba709b91310",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-192x192.png": "1abd80d431a237a853ce38147d8c63752f10933b",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-384x384.png": "329749cd6393768d3131ed6304c136b1ca05f2fd",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-512x512.png": "559d9c4318b45a1f2b10596bbb4c960fe521dbcc",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-72x72.png": "c457e56089a36952cd67156f9996bc4ce54a5ed9",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-96x96.png": "3914125a4b445bf111c5627875fc190f560daa41",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/app-icon.svg": "5391adc371d7626b0e71a27cd24159688b216bf5",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-128x128.png": "c0435bda1d102ae10183d5fa8b34309ff08227ca",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-144x144.png": "844daec0816f82c4801613aee6322441051d109b",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-152x152.png": "8993326870e4dcd0c829b0924e182f09a8b0203d",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-192x192.png": "b60e9a3d3e52e0c2f91017004c5ebea9c26ce9fe",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-384x384.png": "667bf44833fbb4fd57ff74f4720bdacff63c5f65",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-512x512.png": "11220924c18de9ff288d9158e9063a03a9d4f3b7",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-72x72.png": "35b35e02b10ccebcbde7acaad1dc5e0a1587876f",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/assets/icons/icon-96x96.png": "d3390697b55dba4bdec97b9d58b3b263c4ca8f9e",
     "https://vladislavdan.github.io/MyCompletedGamesWeb/favicon.ico": "22f6a4a3bcaafafb0254e0f2fa4ceb89e505e8b2",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/index.html": "d70b0bb75269e7ad7644ccdab381b0ed9b10dc3f",
-    "https://vladislavdan.github.io/MyCompletedGamesWeb/main.cc48476cae38a389.js": "e5d7d6aaaa780f82baef93986a9ce06cffbacbf0",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/index.html": "d22ec01ed9a00e82f1b8823be5e382ecc33d4328",
+    "https://vladislavdan.github.io/MyCompletedGamesWeb/main.00cf51f02630cef0.js": "65f1418e0eecf847a23a5beb3dc21a78cd5c91f4",
     "https://vladislavdan.github.io/MyCompletedGamesWeb/manifest.webmanifest": "f8addf79f9e041ab0f9c0edcef1483f48ad841ee",
     "https://vladislavdan.github.io/MyCompletedGamesWeb/polyfills.3d12f77c611a65a2.js": "d385ea84172fbb81f739d281b85c136eadc34c58",
     "https://vladislavdan.github.io/MyCompletedGamesWeb/runtime.2499d46c3bdd4f5b.js": "79ab5c17c70bea12d9c544cdd2605c2140575d5f",
