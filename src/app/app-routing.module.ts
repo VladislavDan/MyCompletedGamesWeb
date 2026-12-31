@@ -19,7 +19,7 @@ const routes: Routes = [
   {path: routs.localBackups, component: LocalBackupsComponent},
   {path: routs.gameEditor + '/:id', component: GameEditorComponent},
   {path: routs.newGame, component: GameEditorComponent},
-  {path: '', redirectTo: routs.games + '/Done', pathMatch: 'full'}
+  {path: '', redirectTo: routs.games + '/In Progress', pathMatch: 'full'}
 ];
 
 @NgModule({

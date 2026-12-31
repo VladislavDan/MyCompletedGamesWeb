@@ -88,6 +88,12 @@ export const ru: {[key: string]: string} = {
   'games.empty': 'Список игр пуст',
   'games.addGame': 'Добавить игру',
   'games.list': 'Список',
+  'games.sortBy': 'Сортировка',
+  'games.sort.creationDate': 'По дате создания',
+  'games.sort.finishDate': 'По дате прохождения',
+  'games.sort.name': 'По имени',
+  'games.sort.ascending': 'По возрастанию',
+  'games.sort.descending': 'По убыванию',
 
   'backups.save': 'Сохранить в файл',
   'backups.saveDescription': 'Сохранит текущие данные в текстовый файл на вашем устройстве.',

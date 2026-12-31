@@ -1,12 +1,29 @@
 <div class="games-list_toolbar">
   <div class="games-list_header">
     <span>{{listName | statusTr}} {{games[listName].length}}</span>
+    <div class="games-list_sort-controls">
+      <button
+        mat-icon-button
+        class="games-list_sort-direction"
+        (click)="toggleSortDirection()"
+        [attr.aria-label]="(sortDirection === 'asc' ? 'games.sort.ascending' : 'games.sort.descending') | tr">
+        <mat-icon>{{sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward'}}</mat-icon>
+      </button>
+      <mat-form-field appearance="outline" class="games-list_sort">
+        <mat-label>{{ 'games.sortBy' | tr }}</mat-label>
+        <mat-select [ngModel]="sortBy" (selectionChange)="onSortByChange($event.value)">
+          <mat-option value="creationDate">{{ 'games.sort.creationDate' | tr }}</mat-option>
+          <mat-option value="finishDate">{{ 'games.sort.finishDate' | tr }}</mat-option>
+          <mat-option value="name">{{ 'games.sort.name' | tr }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
   </div>
 </div>
 
 <mat-list *ngIf="games[listName].length > 0">
   <game-list-item
-    *ngFor="let game of games[listName]"
+    *ngFor="let game of sortedGames"
     [game]="game"
     [consoles]="consoles"
     [dlcCount]="dlcCountByGameID[game.id] || 0"

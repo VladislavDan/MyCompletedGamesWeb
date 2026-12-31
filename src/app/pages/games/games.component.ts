@@ -23,7 +23,7 @@ export class GamesComponent implements OnInit, OnDestroy {
     [EStatus.DONE]: [],
     [EStatus.IN_PROGRESS]: []
   };
-  public listName: EStatus = EStatus.TODO;
+  public listName: EStatus = EStatus.IN_PROGRESS;
   public parentId: number | null = null;
   public parentGameName = '';
   public consoles: IConsoleItem[] = [];

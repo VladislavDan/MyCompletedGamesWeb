@@ -1,17 +1,17 @@
 .game-search {
   display: flex;
-  padding: 10px;
+  padding: 0;
   justify-content: space-between;
 
   &_input {
-    width: 85vw;
+    width: calc(100% - 24px);
   }
 }
 
 .parent-game-info {
   display: flex;
   align-items: center;
-  padding: 0 10px 10px 10px;
+  padding: 0 0 10px;
   color: var(--app-muted);
 
   mat-icon {
@@ -37,7 +37,7 @@
 .game-filter {
   display: flex;
   flex-direction: column;
-  padding: 10px 0;
+  padding: 0;
 
   mat-form-field {
     width: 100%;
@@ -46,8 +46,14 @@
 }
 
 .game-search-container {
+  box-sizing: border-box;
   background-color: var(--app-surface);
   width: 100%;
+  padding: 10px 16px;
+}
+
+.game-search-container mat-accordion {
+  margin-top: 16px;
 }
 
 @media (min-width: 960px) {
@@ -59,7 +65,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    padding: 10px;
+    padding: 0;
 
     mat-form-field {
       width: auto;

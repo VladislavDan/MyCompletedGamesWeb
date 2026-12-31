@@ -5,6 +5,10 @@
   overflow-y: auto;
 }
 
+:host .mat-list {
+  padding: 0;
+}
+
 .games-list_toolbar {
   position: sticky;
   top: 0;
@@ -17,7 +21,38 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   font-weight: 500;
+}
+
+.games-list_sort-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.games-list_sort {
+  width: 220px;
+}
+
+:host .games-list_sort .mat-form-field-wrapper {
+  padding-bottom: 0;
+}
+
+:host .games-list_sort .mat-form-field-flex {
+  height: 40px;
+  align-items: center;
+}
+
+:host .games-list_sort .mat-form-field-infix {
+  padding: 8px 0;
+  border-top: 0;
+}
+
+.games-list_sort-direction {
+  flex-shrink: 0;
+  align-self: center;
 }
 
 .games-list_empty {

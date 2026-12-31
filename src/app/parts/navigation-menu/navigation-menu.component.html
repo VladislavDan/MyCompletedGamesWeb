@@ -5,27 +5,18 @@
     mat-list-item
     class="navigation-menu_item"
     routerLinkActive="navigation-menu_active"
-    [routerLink]="[routs.games, statuses.DONE]">
-    <mat-icon matListIcon>check_circle</mat-icon>
-    <span>{{ 'nav.done' | tr }}</span>
-  </a>
-
-  <a
-    mat-list-item
-    class="navigation-menu_item"
-    routerLinkActive="navigation-menu_active"
-    [routerLink]="[routs.games, statuses.TODO]">
-    <mat-icon matListIcon>schedule</mat-icon>
-    <span>{{ 'nav.toDo' | tr }}</span>
-  </a>
-
-  <a
-    mat-list-item
-    class="navigation-menu_item"
-    routerLinkActive="navigation-menu_active"
     [routerLink]="[routs.games, statuses.IN_PROGRESS]">
     <mat-icon matListIcon>directions_run</mat-icon>
     <span>{{ 'nav.inProgress' | tr }}</span>
+  </a>
+
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.games, statuses.DONE]">
+    <mat-icon matListIcon>check_circle</mat-icon>
+    <span>{{ 'nav.done' | tr }}</span>
   </a>
 
   <a
