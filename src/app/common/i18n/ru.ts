@@ -35,6 +35,7 @@ export const ru: {[key: string]: string} = {
 
   'screen.games': 'Игры',
   'screen.gameEditor': 'Редактирование игры',
+  'screen.bulkEdit': 'Редактирование нескольких игр',
   'screen.newGame': 'Новая игра',
   'screen.consoles': 'Консоли',
   'screen.chart': 'Статистика',
@@ -43,6 +44,7 @@ export const ru: {[key: string]: string} = {
   'screen.localBackups': 'Бэкапы локального файла',
 
   'search.placeholder': 'Поиск по названию',
+  'search.toggle': 'Поиск и фильтрация',
   'search.clearSearch': 'Очистить поиск',
   'search.filterBy': 'Фильтр',
   'search.clearFilters': 'Сбросить фильтры',
@@ -69,6 +71,9 @@ export const ru: {[key: string]: string} = {
   'editor.parentGamePlaceholder': 'Название базовой игры...',
   'editor.parentGameNone': 'Без базовой игры',
   'editor.delete': 'Удалить',
+  'editor.unchanged': 'Не менять',
+  'editor.bulkEdit': 'Редактировать несколько игр',
+  'editor.exitSelection': 'Отменить выбор',
 
   'game.creationDate': 'Дата создания: ',
   'game.finishDate': 'Дата прохождения: ',
@@ -115,12 +120,14 @@ export const ru: {[key: string]: string} = {
 
   'googleAuth.login': 'Войти через Google',
 
+  'statistic.filters': 'Фильтры и настройки',
   'statistic.amountLimit': 'Общий лимит количества игр',
   'statistic.amountLimitPlaceholder': 'Лимит',
   'statistic.empty': 'Нет данных для отображения',
 
   'confirm.deleteGame': 'Удалить игру?',
   'confirm.changeGame': 'Сохранить изменения игры?',
+  'confirm.changeGames': 'Сохранить изменения выбранных игр?',
   'confirm.discardChanges': 'Отменить изменения? Несохранённые данные будут потеряны',
 
   'error.title': 'Ошибка',

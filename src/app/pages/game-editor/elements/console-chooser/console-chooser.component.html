@@ -1,6 +1,7 @@
 <mat-form-field appearance="fill" class="console-chooser">
   <mat-label>{{ 'editor.consoleName' | tr }}</mat-label>
   <mat-select [value]="consoleSelectValue" (valueChange)="onConsoleSelect($event)">
+    <mat-option *ngIf="allowUnchanged" [value]="unchangedID">{{ 'editor.unchanged' | tr }}</mat-option>
     <mat-option [value]="noConsoleID">{{ 'consoles.noConsole' | tr }}</mat-option>
     <mat-option *ngFor="let consoleItem of consoles" [value]="consoleItem.id">
       {{ consoleItem.name }}

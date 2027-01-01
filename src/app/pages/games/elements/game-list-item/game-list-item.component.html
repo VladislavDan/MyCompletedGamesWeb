@@ -1,4 +1,22 @@
-<mat-list-item class="game-list-item">
+<mat-list-item
+  class="game-list-item"
+  [class.game-list-item_selectable]="selectionMode"
+  [class.game-list-item_selected]="selected"
+  (click)="onItemClick()"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp()"
+  (pointercancel)="onPointerUp()"
+  (pointerleave)="onPointerUp()"
+  (contextmenu)="onContextMenu($event)">
+  <mat-checkbox
+    *ngIf="selectionMode"
+    class="game-list-item_checkbox"
+    [checked]="selected"
+    (click)="onCheckboxClick($event)"
+    (change)="onCheckboxChange()">
+  </mat-checkbox>
+
   <div mat-line class="game-list-item_line game-list-item_title">
     <span class="game-list-item_name">{{game.name}}</span>
     <span class="game-list-item_dlc-badge" *ngIf="isDlc">{{ 'game.dlc' | tr }}</span>
@@ -27,11 +45,14 @@
     mat-stroked-button
     class="game-list-item_dlc-button"
     *ngIf="!isDlc && dlcCount > 0"
-    (click)="onShowDlc(game.id)">
+    (click)="onShowDlc(game.id); $event.stopPropagation()">
     <mat-icon>extension</mat-icon>
     <span>{{dlcCount}}</span>
   </button>
-  <button mat-icon-button (click)="onEditGame(game.id)">
+  <button
+    mat-icon-button
+    *ngIf="!selectionMode"
+    (click)="onEditGame(game.id); $event.stopPropagation()">
     <mat-icon>edit</mat-icon>
   </button>
   <mat-divider></mat-divider>

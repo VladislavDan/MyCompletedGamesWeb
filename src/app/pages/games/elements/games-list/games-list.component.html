@@ -1,6 +1,19 @@
 <div class="games-list_toolbar">
   <div class="games-list_header">
-    <span>{{listName | statusTr}} {{games[listName].length}}</span>
+    <div class="games-list_title">
+      <span>{{listName | statusTr}} {{games[listName].length}}</span>
+      <button
+        mat-icon-button
+        type="button"
+        class="games-list_search-toggle"
+        [class.games-list_search-toggle_active]="searchToolsVisible || searchToolsActive"
+        (click)="onSearchToolsToggle()"
+        [attr.aria-label]="'search.toggle' | tr"
+        [title]="'search.toggle' | tr">
+        <mat-icon>filter_alt</mat-icon>
+        <span class="games-list_search-badge" *ngIf="searchToolsActive"></span>
+      </button>
+    </div>
     <div class="games-list_sort-controls">
       <button
         mat-icon-button
@@ -19,6 +32,25 @@
       </mat-form-field>
     </div>
   </div>
+
+  <div class="games-list_bulk" *ngIf="selectionMode">
+    <button
+      mat-icon-button
+      type="button"
+      (click)="exitSelectionMode()"
+      [attr.aria-label]="'editor.exitSelection' | tr"
+      [title]="'editor.exitSelection' | tr">
+      <mat-icon>close</mat-icon>
+    </button>
+    <button
+      mat-stroked-button
+      type="button"
+      class="games-list_bulk-edit"
+      [disabled]="selectedCount === 0"
+      (click)="onBulkEdit()">
+      {{ 'editor.bulkEdit' | tr }}
+    </button>
+  </div>
 </div>
 
 <mat-list *ngIf="games[listName].length > 0">
@@ -27,8 +59,12 @@
     [game]="game"
     [consoles]="consoles"
     [dlcCount]="dlcCountByGameID[game.id] || 0"
+    [selectionMode]="selectionMode"
+    [selected]="!!selectedGameIDs[game.id]"
     (editGameRequest)="onEditGame($event)"
-    (showDlcRequest)="onShowDlc($event)">
+    (showDlcRequest)="onShowDlc($event)"
+    (longPressRequest)="onLongPress($event)"
+    (selectionToggle)="onSelectionToggle($event)">
   </game-list-item>
 </mat-list>
 

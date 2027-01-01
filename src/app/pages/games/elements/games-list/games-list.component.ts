@@ -1,4 +1,4 @@
-import {ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges} from '@angular/core';
+import {ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
 import {Router} from '@angular/router';
 
 import {routs} from '../../../../common/navigate.constants';
@@ -31,10 +31,19 @@ export class GamesListComponent implements OnChanges {
   public parentId: number | null = null;
   @Input()
   public consoles: IConsoleItem[] = [];
+  @Input()
+  public searchToolsVisible = false;
+  @Input()
+  public searchToolsActive = false;
+
+  @Output()
+  public searchToolsToggle = new EventEmitter<void>();
 
   public sortBy: GameSortBy = 'name';
   public sortDirection: GameSortDirection = 'asc';
   public dlcCountByGameID: {[gameID: number]: number} = {};
+  public selectionMode = false;
+  public selectedGameIDs: {[gameID: number]: boolean} = {};
 
   constructor(
     private router: Router
@@ -68,9 +77,19 @@ export class GamesListComponent implements OnChanges {
     });
   }
 
+  public get selectedCount(): number {
+    return Object.keys(this.selectedGameIDs).filter((gameID: string) => this.selectedGameIDs[Number(gameID)]).length;
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['games']) {
       this.dlcCountByGameID = getDlcCountByGameID(this.games);
+      this.pruneSelection();
+    }
+
+    if ((changes['listName'] && !changes['listName'].firstChange)
+      || (changes['parentId'] && !changes['parentId'].firstChange)) {
+      this.exitSelectionMode();
     }
   }
 
@@ -83,6 +102,10 @@ export class GamesListComponent implements OnChanges {
     this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
   }
 
+  onSearchToolsToggle() {
+    this.searchToolsToggle.emit();
+  }
+
   onEditGame(gameID: number) {
       this.router.navigate([routs.gameEditor, gameID])
   }
@@ -93,5 +116,55 @@ export class GamesListComponent implements OnChanges {
 
   onAddGame() {
       this.router.navigate([routs.newGame]);
+  }
+
+  onLongPress(gameID: number) {
+    this.selectionMode = true;
+    this.selectedGameIDs = {
+      ...this.selectedGameIDs,
+      [gameID]: true
+    };
+  }
+
+  onSelectionToggle(gameID: number) {
+    this.selectedGameIDs = {
+      ...this.selectedGameIDs,
+      [gameID]: !this.selectedGameIDs[gameID]
+    };
+  }
+
+  onBulkEdit() {
+    const ids = Object.keys(this.selectedGameIDs)
+      .filter((gameID: string) => this.selectedGameIDs[Number(gameID)])
+      .join(',');
+
+    if (!ids) {
+      return;
+    }
+
+    this.router.navigate([routs.gameEditorBulk], {queryParams: {ids}});
+  }
+
+  exitSelectionMode() {
+    this.selectionMode = false;
+    this.selectedGameIDs = {};
+  }
+
+  private pruneSelection(): void {
+    if (!this.selectionMode) {
+      return;
+    }
+
+    const visibleIDs = new Set(this.games[this.listName].map((game: IGame) => game.id));
+    const nextSelection: {[gameID: number]: boolean} = {};
+
+    Object.keys(this.selectedGameIDs).forEach((gameID: string) => {
+      const id = Number(gameID);
+      if (this.selectedGameIDs[id] && visibleIDs.has(id)) {
+        nextSelection[id] = true;
+      }
+    });
+
+    this.selectedGameIDs = nextSelection;
   }
 }

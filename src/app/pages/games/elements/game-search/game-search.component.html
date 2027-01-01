@@ -1,5 +1,5 @@
-<div class="game-search-container">
-  <div class="game-search_row">
+<div class="game-search-container" *ngIf="toolsVisible || showParentInfo">
+  <div class="game-search_row" *ngIf="toolsVisible">
     <mat-form-field appearance="fill" class="game-search">
       <mat-icon matPrefix>search</mat-icon>
       <mat-label>{{ 'search.placeholder' | tr }}</mat-label>
@@ -18,12 +18,12 @@
     </button>
   </div>
 
-  <div class="parent-game-info" *ngIf="parentId !== null && parentGameName">
+  <div class="parent-game-info" *ngIf="showParentInfo">
     <mat-icon>extension</mat-icon>
     <span>{{ 'search.dlcOf' | tr }}: {{parentGameName}}</span>
   </div>
 
-  <div class="game-search_filters">
+  <div class="game-search_filters" *ngIf="toolsVisible">
     <mat-accordion>
       <mat-expansion-panel>
         <mat-expansion-panel-header>

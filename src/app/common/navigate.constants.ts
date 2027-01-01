@@ -5,6 +5,7 @@ export const routs = {
   games: 'games',
   chart: 'chart',
   gameEditor: 'game-editor',
+  gameEditorBulk: 'game-editor/bulk',
   newGame: 'new-game',
   consoles: 'consoles'
 };

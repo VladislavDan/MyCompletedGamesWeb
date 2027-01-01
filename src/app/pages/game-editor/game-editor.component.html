@@ -4,7 +4,7 @@
     <mat-icon>close</mat-icon>
   </button>
 
-  <div class="game-editor_group">
+  <div class="game-editor_group" *ngIf="!isBulkEdit">
     <mat-form-field appearance="fill">
       <mat-label>{{ 'editor.gameName' | tr }}</mat-label>
       <input matInput [(ngModel)]="gameName">
@@ -34,7 +34,7 @@
     </ng-container>
   </div>
 
-  <div class="game-editor_group">
+  <div class="game-editor_group" *ngIf="!isBulkEdit">
     <mat-form-field appearance="fill">
       <mat-label>{{ 'editor.together' | tr }}</mat-label>
       <select matNativeControl required [(ngModel)]="isTogether">
@@ -63,9 +63,27 @@
     </mat-form-field>
   </div>
 
+  <div class="game-editor_group" *ngIf="isBulkEdit">
+    <console-chooser
+      [allowUnchanged]="true"
+      [(unchanged)]="bulkConsoleUnchanged"
+      [(consoleID)]="consoleID">
+    </console-chooser>
+
+    <mat-form-field appearance="fill">
+      <mat-label>{{ 'editor.status' | tr }}</mat-label>
+      <mat-select [(ngModel)]="bulkStatus">
+        <mat-option value="">{{ 'editor.unchanged' | tr }}</mat-option>
+        <mat-option [value]="statusOptions.DONE">{{ 'status.done' | tr }}</mat-option>
+        <mat-option [value]="statusOptions.IN_PROGRESS">{{ 'status.inProgress' | tr }}</mat-option>
+        <mat-option [value]="statusOptions.ABANDONED">{{ 'status.abandoned' | tr }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
   <div class="game-editor_buttons">
-    <button mat-button (click)="onSave()">{{ 'common.save' | tr }}</button>
-    <button mat-button *ngIf="gameId !== -1" (click)="onDelete()">{{ 'editor.delete' | tr }}</button>
+    <button mat-button (click)="onSave()" [disabled]="isBulkEdit && !canSaveBulk">{{ 'common.save' | tr }}</button>
+    <button mat-button *ngIf="!isBulkEdit && gameId !== -1" (click)="onDelete()">{{ 'editor.delete' | tr }}</button>
   </div>
 
 </div>

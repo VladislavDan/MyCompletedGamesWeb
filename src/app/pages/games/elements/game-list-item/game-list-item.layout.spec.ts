@@ -6,6 +6,7 @@ import {MatListModule} from '@angular/material/list';
 import {MatIconModule} from '@angular/material/icon';
 import {MatDividerModule} from '@angular/material/divider';
 import {MatButtonModule} from '@angular/material/button';
+import {MatCheckboxModule} from '@angular/material/checkbox';
 
 import {GameListItemComponent} from './game-list-item.component';
 import {TogetherIconComponent} from '../together-icon/together-icon.component';
@@ -148,7 +149,8 @@ describe('GameListItemComponent layout', () => {
         MatListModule,
         MatIconModule,
         MatDividerModule,
-        MatButtonModule
+        MatButtonModule,
+        MatCheckboxModule
       ],
       declarations: [
         LayoutHostComponent,

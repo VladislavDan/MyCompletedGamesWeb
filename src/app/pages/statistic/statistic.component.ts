@@ -79,6 +79,10 @@ export class StatisticComponent implements AfterViewInit, OnDestroy, OnInit {
     this.statisticService.changeConsoleShowingStatus.next(showingConsoleStatus);
   }
 
+  onFiltersOpened() {
+    setTimeout(() => this.updateChartWidth());
+  }
+
   ngOnDestroy() {
     this.subscriptions.unsubscribe();
 

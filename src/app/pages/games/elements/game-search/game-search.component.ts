@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  EventEmitter,
   Input,
   OnChanges,
   OnDestroy,
+  Output,
   SimpleChanges
 } from '@angular/core';
 import {Subscription} from 'rxjs';
@@ -30,6 +32,12 @@ export class GameSearchComponent implements OnChanges, OnDestroy {
 
   @Input()
   public parentGameName = '';
+
+  @Input()
+  public toolsVisible = false;
+
+  @Output()
+  public toolsActiveChange = new EventEmitter<boolean>();
 
   public consoles: IConsoleItem[] = [];
 
@@ -61,6 +69,15 @@ export class GameSearchComponent implements OnChanges, OnDestroy {
 
   onChangedFilter() {
     this.gamesService.gamesLoadChannel.next(getGamesFilter(this.filter, this.parentId));
+    this.toolsActiveChange.emit(this.toolsActive);
+  }
+
+  public get toolsActive(): boolean {
+    return !!this.filter.searchText || this.activeFiltersCount > 0;
+  }
+
+  public get showParentInfo(): boolean {
+    return this.parentId !== null && !!this.parentGameName;
   }
 
   onClearSearch() {

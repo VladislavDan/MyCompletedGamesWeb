@@ -82,6 +82,9 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   private getScreenLabel(url: string): string {
+    if(url.indexOf(routs.gameEditorBulk) >= 0) {
+      return translate('screen.bulkEdit');
+    }
     if(url.indexOf(routs.gameEditor) >= 0) {
       return translate('screen.gameEditor');
     }

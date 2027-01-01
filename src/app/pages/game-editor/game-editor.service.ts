@@ -7,12 +7,15 @@ import {ErrorService} from '../../parts/error/error.service';
 import {LocalStorageService} from '../../common/services/local-storage.service';
 import {IGame} from '../../common/types/IGame';
 import {IBackup} from '../../common/types/IBackup';
+import {IGamesBulkSave} from '../../common/types/IGamesBulkSave';
+import {EStatus} from '../../common/types/EStatus';
 import {Channel} from "../../../../MyTools/channel-conception/Channel";
 
 @Injectable()
 export class GameEditorService {
 
   public gameSaveChannel: Channel<IGame, IBackup>;
+  public gamesBulkSaveChannel: Channel<IGamesBulkSave, IBackup>;
   public gameDeleteChannel: Channel<number, IBackup>;
   public gameByIDChannel: Channel<number, IGame | undefined>;
 
@@ -24,6 +27,14 @@ export class GameEditorService {
 
     this.gameSaveChannel = new Channel((game: IGame) => of(game).pipe(
       switchMap((game) => this.saveGame(game)),
+      catchError((error: Error) => {
+        errorService.errorChannel.next('error.cannotSaveGame');
+        return throwError(error);
+      })
+    ));
+
+    this.gamesBulkSaveChannel = new Channel((payload: IGamesBulkSave) => of(payload).pipe(
+      switchMap((payload) => this.saveGamesBulk(payload)),
       catchError((error: Error) => {
         errorService.errorChannel.next('error.cannotSaveGame');
         return throwError(error);
@@ -86,6 +97,39 @@ export class GameEditorService {
           }
           return 0;
         });
+        return backup;
+      }),
+      switchMap((backup: IBackup)=> this.localStorageService.setBackupToStorage(backup))
+    )
+  }
+
+  saveGamesBulk(payload: IGamesBulkSave): Observable<IBackup> {
+    return of('').pipe(
+      switchMap(() => this.localStorageService.getBackupFromStorage()),
+      map((backup: IBackup): IBackup => {
+        const ids = new Set(payload.ids);
+        const applyConsole = Object.prototype.hasOwnProperty.call(payload, 'consoleID');
+        const applyStatus = Object.prototype.hasOwnProperty.call(payload, 'status');
+
+        backup.games.forEach((game: IGame) => {
+          if (!ids.has(game.id)) {
+            return;
+          }
+
+          if (applyConsole) {
+            game.consoleID = payload.consoleID ?? null;
+          }
+
+          if (applyStatus && payload.status) {
+            game.status = payload.status;
+            if (payload.status === EStatus.DONE) {
+              game.finishDate = game.finishDate || Date.now();
+            } else {
+              game.finishDate = null;
+            }
+          }
+        });
+
         return backup;
       }),
       switchMap((backup: IBackup)=> this.localStorageService.setBackupToStorage(backup))

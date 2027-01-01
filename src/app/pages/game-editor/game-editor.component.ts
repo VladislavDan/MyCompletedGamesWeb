@@ -12,6 +12,8 @@ import {EGameType} from '../../common/types/EGameType';
 import {GamesService} from '../games/games.service';
 import {ConsolesService} from '../../common/services/consoles.service';
 import {isDlcGame} from '../../common/logics/gameType';
+import {IGamesBulkSave} from '../../common/types/IGamesBulkSave';
+import {routs} from '../../common/navigate.constants';
 
 @Component({
   selector: 'game-editor',
@@ -32,6 +34,10 @@ export class GameEditorComponent implements OnInit, OnDestroy {
   public gameTypes = EGameType;
   public statusOptions = EStatus;
   public submitted = false;
+  public isBulkEdit = false;
+  public bulkConsoleUnchanged = true;
+  public bulkStatus: EStatus | '' = '';
+  public bulkGameIDs: number[] = [];
 
   public get parentGameError(): string {
     if (this.gameType !== EGameType.DLC) {
@@ -53,6 +59,10 @@ export class GameEditorComponent implements OnInit, OnDestroy {
     return '';
   }
 
+  public get canSaveBulk(): boolean {
+    return this.bulkGameIDs.length > 0 && (!this.bulkConsoleUnchanged || !!this.bulkStatus);
+  }
+
   private parentGameId: number | null = null;
   private initialSnapshot = '';
 
@@ -66,9 +76,14 @@ export class GameEditorComponent implements OnInit, OnDestroy {
     private gamesService: GamesService,
     private consolesService: ConsolesService
   ) {
+    this.isBulkEdit = this.activateRoute.snapshot.routeConfig?.path === routs.gameEditorBulk;
     this.initialSnapshot = this.editorSnapshot();
 
     this.subscription.add(gameEditorService.gameSaveChannel.subscribe((backup: IBackup)=>{
+      this.location.back();
+    }));
+
+    this.subscription.add(gameEditorService.gamesBulkSaveChannel.subscribe((backup: IBackup)=>{
       this.location.back();
     }));
 
@@ -118,6 +133,18 @@ export class GameEditorComponent implements OnInit, OnDestroy {
         }
       }
     ));
+
+    this.subscription.add(activateRoute.queryParams.subscribe((params) => {
+      if (!this.isBulkEdit) {
+        return;
+      }
+
+      this.bulkGameIDs = String(params['ids'] || '')
+        .split(',')
+        .map((id: string) => Number(id))
+        .filter((id: number) => !!id);
+      this.initialSnapshot = this.editorSnapshot();
+    }));
   }
 
   ngOnInit(): void {
@@ -140,6 +167,11 @@ export class GameEditorComponent implements OnInit, OnDestroy {
   }
 
   onSave() {
+    if (this.isBulkEdit) {
+      this.saveBulk();
+      return;
+    }
+
     this.submitted = true;
 
     if(this.gameName === '') {
@@ -199,11 +231,50 @@ export class GameEditorComponent implements OnInit, OnDestroy {
     });
   }
 
+  private saveBulk(): void {
+    if (!this.canSaveBulk) {
+      return;
+    }
+
+    this.confirmService.openConfirmDialog(
+      'confirm.changeGames'
+    ).subscribe(() => {
+      if(this.confirmService.isConfirm) {
+        this.gameEditorService.gamesBulkSaveChannel.next(this.getBulkSavePayload());
+      }
+    });
+  }
+
+  private getBulkSavePayload(): IGamesBulkSave {
+    const payload: IGamesBulkSave = {
+      ids: this.bulkGameIDs
+    };
+
+    if (!this.bulkConsoleUnchanged) {
+      payload.consoleID = this.consoleID;
+    }
+
+    if (this.bulkStatus) {
+      payload.status = this.bulkStatus;
+    }
+
+    return payload;
+  }
+
   private get isDirty(): boolean {
     return this.initialSnapshot !== this.editorSnapshot();
   }
 
   private editorSnapshot(): string {
+    if (this.isBulkEdit) {
+      return JSON.stringify([
+        this.bulkConsoleUnchanged,
+        this.consoleID,
+        this.bulkStatus,
+        this.bulkGameIDs
+      ]);
+    }
+
     return JSON.stringify([
       this.gameName,
       this.consoleID,

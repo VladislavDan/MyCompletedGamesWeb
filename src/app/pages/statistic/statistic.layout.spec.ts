@@ -6,6 +6,7 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatIconModule} from '@angular/material/icon';
+import {MatExpansionModule} from '@angular/material/expansion';
 import {Subject, Subscription} from 'rxjs';
 
 import {StatisticComponent} from './statistic.component';
@@ -63,7 +64,8 @@ describe('StatisticComponent layout', () => {
         MatFormFieldModule,
         MatInputModule,
         MatCheckboxModule,
-        MatIconModule
+        MatIconModule,
+        MatExpansionModule
       ],
       providers: [
         {provide: StatisticService, useValue: fakeService}

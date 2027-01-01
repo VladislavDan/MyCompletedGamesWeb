@@ -21,12 +21,17 @@ import {IConsoleItem} from '../../../../common/types/IConsoleItem';
 export class ConsoleChooserComponent implements OnDestroy {
 
   public readonly noConsoleID = -1;
+  public readonly unchangedID = -2;
 
   public consoles: IConsoleItem[] = [];
 
   private _consoleID: number | null = null;
+  private _unchanged = false;
 
   private subscription: Subscription = new Subscription();
+
+  @Input()
+  public allowUnchanged = false;
 
   @Input()
   get consoleID(): number | null {
@@ -36,8 +41,19 @@ export class ConsoleChooserComponent implements OnDestroy {
     this._consoleID = value;
   }
 
+  @Input()
+  get unchanged(): boolean {
+    return this._unchanged;
+  }
+  set unchanged(value: boolean) {
+    this._unchanged = value;
+  }
+
   @Output()
   public consoleIDChange = new EventEmitter<number | null>();
+
+  @Output()
+  public unchangedChange = new EventEmitter<boolean>();
 
   constructor(
     private consolesService: ConsolesService,
@@ -57,11 +73,23 @@ export class ConsoleChooserComponent implements OnDestroy {
   }
 
   public get consoleSelectValue(): number {
+    if (this.allowUnchanged && this._unchanged) {
+      return this.unchangedID;
+    }
+
     return this._consoleID === null ? this.noConsoleID : this._consoleID;
   }
 
   public onConsoleSelect(value: number): void {
+    if (this.allowUnchanged && value === this.unchangedID) {
+      this._unchanged = true;
+      this.unchangedChange.emit(true);
+      return;
+    }
+
+    this._unchanged = false;
     this._consoleID = value === this.noConsoleID ? null : value;
+    this.unchangedChange.emit(false);
     this.consoleIDChange.emit(this._consoleID);
   }
 }

@@ -26,6 +26,41 @@
   font-weight: 500;
 }
 
+.games-list_title {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.games-list_search-toggle {
+  position: relative;
+}
+
+.games-list_search-toggle_active {
+  color: var(--app-primary-text);
+}
+
+.games-list_search-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--app-primary);
+}
+
+.games-list_bulk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.games-list_bulk-edit {
+  flex: 1;
+}
+
 .games-list_sort-controls {
   display: flex;
   align-items: center;

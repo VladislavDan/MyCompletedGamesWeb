@@ -27,6 +27,8 @@ export class GamesComponent implements OnInit, OnDestroy {
   public parentId: number | null = null;
   public parentGameName = '';
   public consoles: IConsoleItem[] = [];
+  public searchToolsVisible = false;
+  public searchToolsActive = false;
 
   private subscription: Subscription = new Subscription();
 
@@ -77,5 +79,13 @@ export class GamesComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+
+  onSearchToolsToggle(): void {
+    this.searchToolsVisible = !this.searchToolsVisible;
+  }
+
+  onSearchToolsActiveChange(active: boolean): void {
+    this.searchToolsActive = active;
   }
 }

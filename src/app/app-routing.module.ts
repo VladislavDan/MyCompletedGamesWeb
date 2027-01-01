@@ -17,6 +17,7 @@ const routes: Routes = [
   {path: routs.googleBackups, component: GoogleBackupsComponent},
   {path: routs.chart, component: StatisticComponent},
   {path: routs.localBackups, component: LocalBackupsComponent},
+  {path: routs.gameEditorBulk, component: GameEditorComponent},
   {path: routs.gameEditor + '/:id', component: GameEditorComponent},
   {path: routs.newGame, component: GameEditorComponent},
   {path: '', redirectTo: routs.games + '/In Progress', pathMatch: 'full'}

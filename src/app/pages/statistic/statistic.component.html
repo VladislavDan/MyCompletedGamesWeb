@@ -1,12 +1,18 @@
 <div class="statistic-page">
-  <statistic-filter
-    class="statistic-card"
-    (changeLimit)="onChangeGamesAmountLimit($event)"
-    [consoleGamesAmountLimit]="consoleGamesAmountLimit"
-    [consoles]="consolesShowingStatus"
-    (checkedConsole)="onChangeShowingConsoleStatus($event)"
-  >
-  </statistic-filter>
+  <mat-accordion class="statistic-card statistic-filters-panel">
+    <mat-expansion-panel (opened)="onFiltersOpened()">
+      <mat-expansion-panel-header>
+        <mat-panel-title>{{ 'statistic.filters' | tr }}</mat-panel-title>
+      </mat-expansion-panel-header>
+      <statistic-filter
+        (changeLimit)="onChangeGamesAmountLimit($event)"
+        [consoleGamesAmountLimit]="consoleGamesAmountLimit"
+        [consoles]="consolesShowingStatus"
+        (checkedConsole)="onChangeShowingConsoleStatus($event)"
+      >
+      </statistic-filter>
+    </mat-expansion-panel>
+  </mat-accordion>
 
   <div class="statistic-card statistic-card_chart">
     <div class="chart-container" #chartContainer>

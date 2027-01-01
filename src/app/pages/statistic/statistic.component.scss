@@ -31,11 +31,21 @@
   font-size: 40px;
 }
 
+.statistic-page .statistic-filters-panel,
+.statistic-page .statistic-filters-panel .mat-expansion-panel {
+  background-color: var(--app-surface);
+  box-shadow: none;
+}
+
+.statistic-page .statistic-filters-panel .mat-expansion-panel-header {
+  padding: 0 16px;
+}
+
 .statistic-page .statistic-filter {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px;
+  padding: 0;
 }
 
 .statistic-page .statistic-filter_limit-field {
