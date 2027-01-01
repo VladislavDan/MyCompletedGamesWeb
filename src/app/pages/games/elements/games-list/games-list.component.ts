@@ -21,7 +21,6 @@ export class GamesListComponent implements OnChanges {
 
   @Input()
   public games: ICombinedGamesObject = {
-    [EStatus.TODO]: [],
     [EStatus.ABANDONED]: [],
     [EStatus.DONE]: [],
     [EStatus.IN_PROGRESS]: []

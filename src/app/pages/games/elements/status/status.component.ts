@@ -19,8 +19,6 @@ export class StatusComponent {
         return 'done';
       case EStatus.IN_PROGRESS:
         return 'in-progress';
-      case EStatus.TODO:
-        return 'to-do';
       case EStatus.ABANDONED:
         return 'abandoned';
       default:
@@ -34,8 +32,6 @@ export class StatusComponent {
         return 'check_circle';
       case EStatus.IN_PROGRESS:
         return 'directions_run';
-      case EStatus.TODO:
-        return 'schedule';
       case EStatus.ABANDONED:
         return 'close';
       default:

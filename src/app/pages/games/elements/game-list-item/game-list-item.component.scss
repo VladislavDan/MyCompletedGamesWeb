@@ -37,13 +37,30 @@
   background-color: var(--app-badge);
 }
 
-:host .mat-list-item .mat-line.game-list-item_console {
+:host .mat-list-item .mat-line.game-list-item_meta {
   display: flex;
   align-items: center;
-  gap: 4px;
-  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
   font-size: 13px;
   color: var(--app-muted);
+  white-space: normal;
+  overflow: visible;
+}
+
+.game-list-item_console {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--app-primary-text);
+  background-color: var(--app-primary-soft);
 }
 
 .game-list-item_console-icon {
@@ -58,17 +75,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-:host .mat-list-item .mat-line.game-list-item_meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  font-size: 13px;
-  color: var(--app-muted);
-  white-space: normal;
-  overflow: visible;
 }
 
 .game-list-item_together {

@@ -4,7 +4,8 @@ import {Subscription} from 'rxjs';
 import {GamesService} from './games.service';
 import {ICombinedGamesObject} from '../../common/types/ICombinedGamesObject';
 import {EStatus} from '../../common/types/EStatus';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
+import {routs} from '../../common/navigate.constants';
 import {GameEditorService} from '../game-editor/game-editor.service';
 import {IGame} from '../../common/types/IGame';
 import {ConsolesService} from '../../common/services/consoles.service';
@@ -18,7 +19,6 @@ import {IConsoleItem} from '../../common/types/IConsoleItem';
 export class GamesComponent implements OnInit, OnDestroy {
 
   public games: ICombinedGamesObject = {
-    [EStatus.TODO]: [],
     [EStatus.ABANDONED]: [],
     [EStatus.DONE]: [],
     [EStatus.IN_PROGRESS]: []
@@ -33,11 +33,21 @@ export class GamesComponent implements OnInit, OnDestroy {
   constructor(
     private gamesService: GamesService,
     private activateRoute: ActivatedRoute,
+    private router: Router,
     private gameEditorService: GameEditorService,
     private consolesService: ConsolesService
   ) {
 
-    this.subscription.add(activateRoute.params.subscribe(params => this.listName = params['listName']));
+    this.subscription.add(activateRoute.params.subscribe(params => {
+      const listName = params['listName'] as EStatus;
+
+      if (!this.games[listName]) {
+        this.router.navigate([routs.games, EStatus.IN_PROGRESS]);
+        return;
+      }
+
+      this.listName = listName;
+    }));
 
     this.subscription.add(activateRoute.queryParams.subscribe((params) => {
       this.parentId = params['parent'] ? Number(params['parent']) : null;

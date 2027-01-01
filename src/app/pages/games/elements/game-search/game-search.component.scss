@@ -1,11 +1,22 @@
-.game-search {
-  display: flex;
-  padding: 0;
-  justify-content: space-between;
+:host {
+  display: block;
+  position: relative;
+  z-index: 10;
+}
 
-  &_input {
-    width: calc(100% - 24px);
-  }
+.game-search_row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.game-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.game-search_clear-search {
+  flex-shrink: 0;
 }
 
 .parent-game-info {
@@ -34,6 +45,61 @@
   background-color: var(--app-primary);
 }
 
+.game-search_filters {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+  position: relative;
+}
+
+.game-search_filters mat-accordion {
+  flex: 1;
+  min-width: 0;
+}
+
+:host ::ng-deep .game-search_filters .mat-expansion-panel {
+  overflow: visible;
+  position: relative;
+}
+
+:host ::ng-deep .game-search_filters .mat-expansion-panel-header,
+:host ::ng-deep .game-search_filters .mat-expansion-panel-header.mat-expanded {
+  height: 48px;
+}
+
+:host ::ng-deep .game-search_filters .mat-expansion-panel-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 11;
+}
+
+:host ::ng-deep .game-search_filters .mat-expansion-panel:not(.mat-expanded) .mat-expansion-panel-content {
+  height: 0 !important;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+:host ::ng-deep .game-search_filters .mat-expansion-panel.mat-expanded .mat-expansion-panel-content {
+  height: auto !important;
+  max-height: calc(100vh - 210px);
+  overflow: auto;
+  visibility: visible;
+}
+
+:host ::ng-deep .game-search_filters .mat-expansion-panel-body {
+  background-color: var(--app-surface);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  padding: 8px 16px 16px;
+}
+
+.game-search_clear {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
 .game-filter {
   display: flex;
   flex-direction: column;
@@ -50,17 +116,10 @@
   background-color: var(--app-surface);
   width: 100%;
   padding: 10px 16px;
-}
-
-.game-search-container mat-accordion {
-  margin-top: 16px;
+  position: relative;
 }
 
 @media (min-width: 960px) {
-  .game-search_input {
-    width: 60%;
-  }
-
   .game-filter {
     flex-direction: row;
     flex-wrap: wrap;

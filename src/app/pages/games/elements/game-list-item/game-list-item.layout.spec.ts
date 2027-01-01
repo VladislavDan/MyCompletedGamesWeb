@@ -69,7 +69,7 @@ class LayoutHostComponent {
         name: 'Cyberpunk 2077: Ultimate Edition',
         consoleID: 1,
         isTogether: true,
-        status: EStatus.TODO,
+        status: EStatus.ABANDONED,
         type: EGameType.DLC,
         parentId: 4
       },

@@ -28,7 +28,7 @@
         <span class="consoles_name">{{getConsoleLabel(consoleItem)}}</span>
       </ng-template>
 
-      <span class="consoles_count">{{consoleItem.gamesCount}} {{ 'common.games' | tr }}</span>
+      <span class="consoles_count">{{getGamesCountLabel(consoleItem.gamesCount)}}</span>
 
       <span class="consoles_actions">
         <ng-container *ngIf="renamedConsoleID === consoleItem.id; else renameActions">

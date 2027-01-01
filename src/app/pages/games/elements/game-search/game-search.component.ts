@@ -63,6 +63,22 @@ export class GameSearchComponent implements OnChanges, OnDestroy {
     this.gamesService.gamesLoadChannel.next(getGamesFilter(this.filter, this.parentId));
   }
 
+  onClearSearch() {
+    this.filter = {
+      ...this.filter,
+      searchText: ''
+    };
+    this.onChangedFilter();
+  }
+
+  onClearFilters() {
+    this.filter = {
+      ...emptyFilter,
+      searchText: this.filter.searchText
+    };
+    this.onChangedFilter();
+  }
+
   public get activeFiltersCount(): number {
     let count = 0;
 

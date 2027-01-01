@@ -11,16 +11,11 @@ export const combineGamesByStatus = (games: IGame[]): ICombinedGamesObject => {
     return game.status === EStatus.DONE;
   });
 
-  const todoGames = games.filter((game: IGame) => {
-    return game.status === EStatus.TODO;
-  });
-
   const abandoned = games.filter((game: IGame) => {
     return game.status === EStatus.ABANDONED;
   });
 
   return {
-    [EStatus.TODO]: todoGames,
     [EStatus.IN_PROGRESS]: inProgressGames,
     [EStatus.DONE]: doneGames,
     [EStatus.ABANDONED]: abandoned

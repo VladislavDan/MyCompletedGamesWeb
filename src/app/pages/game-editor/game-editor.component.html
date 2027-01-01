@@ -48,7 +48,6 @@
       <select matNativeControl required [(ngModel)]="status" (ngModelChange)="onChangeStatus($event)">
         <option [value]="statusOptions.DONE">{{ 'status.done' | tr }}</option>
         <option [value]="statusOptions.IN_PROGRESS">{{ 'status.inProgress' | tr }}</option>
-        <option [value]="statusOptions.TODO">{{ 'status.toDo' | tr }}</option>
         <option [value]="statusOptions.ABANDONED">{{ 'status.abandoned' | tr }}</option>
       </select>
     </mat-form-field>

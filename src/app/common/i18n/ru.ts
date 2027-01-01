@@ -16,7 +16,6 @@ export const ru: {[key: string]: string} = {
   'app.toggleTheme': 'Переключить тему',
 
   'status.done': 'Пройдено',
-  'status.toDo': 'Запланировано',
   'status.inProgress': 'В процессе',
   'status.abandoned': 'Брошено',
 
@@ -27,7 +26,6 @@ export const ru: {[key: string]: string} = {
   'nav.group.management': 'Управление',
   'nav.group.backups': 'Бэкапы',
   'nav.done': 'Пройденные игры',
-  'nav.toDo': 'Запланированные игры',
   'nav.inProgress': 'Игры в процессе',
   'nav.abandoned': 'Брошенные игры',
   'nav.consoles': 'Консоли',
@@ -45,7 +43,9 @@ export const ru: {[key: string]: string} = {
   'screen.localBackups': 'Бэкапы локального файла',
 
   'search.placeholder': 'Поиск по названию',
+  'search.clearSearch': 'Очистить поиск',
   'search.filterBy': 'Фильтр',
+  'search.clearFilters': 'Сбросить фильтры',
   'search.none': 'Не важно',
   'search.together': 'Вместе',
   'search.onlyMe': 'Только я',
@@ -78,6 +78,9 @@ export const ru: {[key: string]: string} = {
 
   'consoles.title': 'Консоли',
   'consoles.noConsole': 'Без консоли',
+  'consoles.gamesOne': 'игра',
+  'consoles.gamesFew': 'игры',
+  'consoles.gamesMany': 'игр',
   'consoles.name': 'Название консоли',
   'consoles.newName': 'Новое название консоли',
   'consoles.empty': 'Список консолей пуст',
@@ -146,7 +149,6 @@ export const translate = (key: string): string => {
 
 export const statusLabels: {[key in EStatus]: string} = {
   [EStatus.DONE]: ru['status.done'],
-  [EStatus.TODO]: ru['status.toDo'],
   [EStatus.IN_PROGRESS]: ru['status.inProgress'],
   [EStatus.ABANDONED]: ru['status.abandoned']
 };

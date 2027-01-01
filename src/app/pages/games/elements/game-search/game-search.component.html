@@ -1,8 +1,21 @@
 <div class="game-search-container">
-  <div class="game-search">
-    <mat-icon>search</mat-icon>
-    <input class="game-search_input" matInput [placeholder]="'search.placeholder' | tr" [(ngModel)]="filter.searchText"
-           (ngModelChange)="onChangedFilter()">
+  <div class="game-search_row">
+    <mat-form-field appearance="fill" class="game-search">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-label>{{ 'search.placeholder' | tr }}</mat-label>
+      <input matInput [(ngModel)]="filter.searchText" (ngModelChange)="onChangedFilter()">
+    </mat-form-field>
+
+    <button
+      mat-icon-button
+      type="button"
+      class="game-search_clear-search"
+      [disabled]="!filter.searchText"
+      (click)="onClearSearch()"
+      [attr.aria-label]="'search.clearSearch' | tr"
+      [title]="'search.clearSearch' | tr">
+      <mat-icon>close</mat-icon>
+    </button>
   </div>
 
   <div class="parent-game-info" *ngIf="parentId !== null && parentGameName">
@@ -10,55 +23,66 @@
     <span>{{ 'search.dlcOf' | tr }}: {{parentGameName}}</span>
   </div>
 
-  <mat-accordion>
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title>
-          {{ 'search.filterBy' | tr }}
-          <span class="game-search_filter-badge" *ngIf="activeFiltersCount > 0">{{activeFiltersCount}}</span>
-        </mat-panel-title>
-      </mat-expansion-panel-header>
+  <div class="game-search_filters">
+    <mat-accordion>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{ 'search.filterBy' | tr }}
+            <span class="game-search_filter-badge" *ngIf="activeFiltersCount > 0">{{activeFiltersCount}}</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
 
-      <div class="game-filter">
-        <mat-form-field appearance="outline">
-          <mat-label>{{ 'search.togetherFilter' | tr }}</mat-label>
-          <mat-select [(ngModel)]="filter.together" (selectionChange)="onChangedFilter()">
-            <mat-option value="none">{{ 'search.none' | tr }}</mat-option>
-            <mat-option value="true">{{ 'search.together' | tr }}</mat-option>
-            <mat-option value="false">{{ 'search.onlyMe' | tr }}</mat-option>
-          </mat-select>
-        </mat-form-field>
+        <div class="game-filter">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'search.togetherFilter' | tr }}</mat-label>
+            <mat-select [(ngModel)]="filter.together" (selectionChange)="onChangedFilter()">
+              <mat-option value="none">{{ 'search.none' | tr }}</mat-option>
+              <mat-option value="true">{{ 'search.together' | tr }}</mat-option>
+              <mat-option value="false">{{ 'search.onlyMe' | tr }}</mat-option>
+            </mat-select>
+          </mat-form-field>
 
-        <mat-form-field appearance="outline">
-          <mat-label>{{ 'search.console' | tr }}</mat-label>
-          <mat-select [(ngModel)]="filter.consoleID" (selectionChange)="onChangedFilter()">
-            <mat-option value="none">{{ 'search.none' | tr }}</mat-option>
-            <mat-option value="noConsole">{{ 'consoles.noConsole' | tr }}</mat-option>
-            <mat-option *ngFor="let console of consoles" [value]="console.id">{{console.name}}</mat-option>
-          </mat-select>
-        </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'search.console' | tr }}</mat-label>
+            <mat-select [(ngModel)]="filter.consoleID" (selectionChange)="onChangedFilter()">
+              <mat-option value="none">{{ 'search.none' | tr }}</mat-option>
+              <mat-option value="noConsole">{{ 'consoles.noConsole' | tr }}</mat-option>
+              <mat-option *ngFor="let console of consoles" [value]="console.id">{{console.name}}</mat-option>
+            </mat-select>
+          </mat-form-field>
 
-        <mat-form-field appearance="outline">
-          <mat-label>{{ 'search.status' | tr }}</mat-label>
-          <mat-select [(ngModel)]="filter.status" (selectionChange)="onChangedFilter()">
-            <mat-option value="none">{{ 'search.none' | tr }}</mat-option>
-            <mat-option value="Done">{{ 'status.done' | tr }}</mat-option>
-            <mat-option value="In Progress">{{ 'status.inProgress' | tr }}</mat-option>
-            <mat-option value="To Do">{{ 'status.toDo' | tr }}</mat-option>
-            <mat-option value="Abandoned">{{ 'status.abandoned' | tr }}</mat-option>
-          </mat-select>
-        </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'search.status' | tr }}</mat-label>
+            <mat-select [(ngModel)]="filter.status" (selectionChange)="onChangedFilter()">
+              <mat-option value="none">{{ 'search.none' | tr }}</mat-option>
+              <mat-option value="Done">{{ 'status.done' | tr }}</mat-option>
+              <mat-option value="In Progress">{{ 'status.inProgress' | tr }}</mat-option>
+              <mat-option value="Abandoned">{{ 'status.abandoned' | tr }}</mat-option>
+            </mat-select>
+          </mat-form-field>
 
-        <mat-form-field appearance="outline" *ngIf="parentId === null">
-          <mat-label>{{ 'search.type' | tr }}</mat-label>
-          <mat-select [(ngModel)]="filter.type" (selectionChange)="onChangedFilter()">
-            <mat-option value="none">{{ 'search.allTypes' | tr }}</mat-option>
-            <mat-option value="Game">{{ 'search.onlyGames' | tr }}</mat-option>
-            <mat-option value="DLC">{{ 'search.onlyDlc' | tr }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
+          <mat-form-field appearance="outline" *ngIf="parentId === null">
+            <mat-label>{{ 'search.type' | tr }}</mat-label>
+            <mat-select [(ngModel)]="filter.type" (selectionChange)="onChangedFilter()">
+              <mat-option value="none">{{ 'search.allTypes' | tr }}</mat-option>
+              <mat-option value="Game">{{ 'search.onlyGames' | tr }}</mat-option>
+              <mat-option value="DLC">{{ 'search.onlyDlc' | tr }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
 
-    </mat-expansion-panel>
-  </mat-accordion>
+    <button
+      mat-icon-button
+      type="button"
+      class="game-search_clear"
+      [disabled]="activeFiltersCount === 0"
+      (click)="onClearFilters()"
+      [attr.aria-label]="'search.clearFilters' | tr"
+      [title]="'search.clearFilters' | tr">
+      <mat-icon>filter_alt_off</mat-icon>
+    </button>
+  </div>
 </div>

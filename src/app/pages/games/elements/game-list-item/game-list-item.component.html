@@ -4,12 +4,11 @@
     <span class="game-list-item_dlc-badge" *ngIf="isDlc">{{ 'game.dlc' | tr }}</span>
   </div>
 
-  <div mat-line class="game-list-item_line game-list-item_console">
-    <mat-icon class="game-list-item_console-icon">videogame_asset</mat-icon>
-    <span class="game-list-item_console-name">{{consoleName || ('consoles.noConsole' | tr)}}</span>
-  </div>
-
   <div mat-line class="game-list-item_line game-list-item_meta">
+    <span class="game-list-item_console" [attr.title]="consoleLabel">
+      <mat-icon class="game-list-item_console-icon">videogame_asset</mat-icon>
+      <span class="game-list-item_console-name">{{consoleLabel}}</span>
+    </span>
     <status-component [status]="game.status"></status-component>
     <span
       class="game-list-item_together"

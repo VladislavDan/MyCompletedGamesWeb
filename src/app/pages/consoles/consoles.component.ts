@@ -129,6 +129,25 @@ export class ConsolesComponent implements OnInit, OnDestroy {
     return consoleItem.name ? consoleItem.name : translate('consoles.noConsole');
   }
 
+  getGamesCountLabel(count: number): string {
+    const absCount = Math.abs(count) % 100;
+    const lastDigit = absCount % 10;
+
+    if (absCount > 10 && absCount < 20) {
+      return `${count} ${translate('consoles.gamesMany')}`;
+    }
+
+    if (lastDigit === 1) {
+      return `${count} ${translate('consoles.gamesOne')}`;
+    }
+
+    if (lastDigit >= 2 && lastDigit <= 4) {
+      return `${count} ${translate('consoles.gamesFew')}`;
+    }
+
+    return `${count} ${translate('consoles.gamesMany')}`;
+  }
+
   private isConsoleExisted(consoleName: string): boolean {
     return this.consoles.some((consoleItem: IConsoleItem) => consoleItem.name === consoleName);
   }

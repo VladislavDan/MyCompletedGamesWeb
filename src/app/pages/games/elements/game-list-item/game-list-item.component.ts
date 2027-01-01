@@ -47,6 +47,10 @@ export class GameListItemComponent {
     return consoleItem ? consoleItem.name : '';
   }
 
+  public get consoleLabel(): string {
+    return this.consoleName || translate('consoles.noConsole');
+  }
+
   public get togetherLabel(): string {
     return this.game.isTogether ? translate('search.together') : translate('search.onlyMe');
   }

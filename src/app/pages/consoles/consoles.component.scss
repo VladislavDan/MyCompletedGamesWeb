@@ -17,30 +17,55 @@
 }
 
 .consoles_list {
-  mat-list-item {
-    display: flex;
-    align-items: center;
-  }
+  padding-top: 4px;
+}
+
+:host ::ng-deep .consoles_list .mat-list-item {
+  height: auto;
+  min-height: 56px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+:host ::ng-deep .consoles_list .mat-list-item-content {
+  width: 100%;
+  box-sizing: border-box;
+  gap: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .consoles_name {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 16px;
 }
 
 .consoles_rename {
   flex: 1;
+  min-width: 0;
 }
 
 .consoles_count {
-  margin-right: 10px;
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
   color: var(--app-muted);
+  background-color: var(--app-badge);
   white-space: nowrap;
 }
 
 .consoles_actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  min-width: 80px;
 }
 
 .consoles_empty {

@@ -2,6 +2,7 @@ import {IBackup} from '../types/IBackup';
 import {IGame} from '../types/IGame';
 import {IConsole} from '../types/IConsole';
 import {EGameType} from '../types/EGameType';
+import {EStatus} from '../types/EStatus';
 
 const isConsoleObjectArray = (consoles: unknown): consoles is IConsole[] => {
   return Array.isArray(consoles) && consoles.every((consoleItem: unknown) => {
@@ -94,6 +95,10 @@ export const normalizeBackup = (backup: IBackup): IBackup => {
   games.forEach((game: IGame) => {
     if (!game.type) {
       game.type = EGameType.GAME;
+    }
+
+    if ((game.status as string) === 'To Do') {
+      game.status = EStatus.IN_PROGRESS;
     }
   });
 
