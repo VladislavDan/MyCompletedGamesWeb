@@ -10,6 +10,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { AppComponent } from './app.component';
 import { InitializationDataService } from './common/services/initialization-data.service';
 import { ThemeService } from './common/services/theme.service';
+import { ScreenTitleService } from './common/services/screen-title.service';
 
 @Component({template: ''})
 class GamesScreenStubComponent {
@@ -40,7 +41,8 @@ describe('AppComponent', () => {
             windowWidth: 0
           }
         },
-        ThemeService
+        ThemeService,
+        ScreenTitleService
       ],
       schemas: [NO_ERRORS_SCHEMA]
     }).compileComponents();
@@ -67,6 +69,6 @@ describe('AppComponent', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.title span')?.textContent).toContain('Игры');
+    expect(compiled.querySelector('.title span')?.textContent).toContain('Пройдено');
   });
 });

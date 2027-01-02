@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component} from '@angular/core';
 
 import {routs} from '../../common/navigate.constants';
 import {EStatus} from '../../common/types/EStatus';
+import {ALL_GAMES_LIST} from '../../common/types/ICombinedGamesObject';
 
 @Component({
   selector: 'navigation-menu',
@@ -13,4 +14,5 @@ export class NavigationMenuComponent {
 
   public routs = routs;
   public statuses = EStatus;
+  public allGamesList = ALL_GAMES_LIST;
 }

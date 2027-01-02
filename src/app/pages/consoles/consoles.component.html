@@ -14,7 +14,19 @@
   </mat-form-field>
 
   <mat-list class="consoles_list">
-    <mat-list-item *ngFor="let consoleItem of consoles">
+    <mat-list-item
+      *ngFor="let consoleItem of consoles"
+      [class.consoles_item_no-console]="!consoleItem.name">
+
+      <button
+        mat-icon-button
+        type="button"
+        class="consoles_show-games"
+        (click)="onShowConsoleGames(consoleItem)"
+        [attr.aria-label]="'consoles.showGames' | tr"
+        [title]="'consoles.showGames' | tr">
+        <mat-icon>visibility</mat-icon>
+      </button>
 
       <mat-form-field
         appearance="fill"
@@ -28,9 +40,20 @@
         <span class="consoles_name">{{getConsoleLabel(consoleItem)}}</span>
       </ng-template>
 
-      <span class="consoles_count">{{getGamesCountLabel(consoleItem.gamesCount)}}</span>
+      <span class="consoles_counts">
+        <span
+          class="consoles_count"
+          *ngFor="let statusCount of getStatusCounts(consoleItem)"
+          [ngClass]="'consoles_count_' + statusCount.cssClass"
+          [attr.title]="statusCount.title">
+          <mat-icon class="consoles_count-icon">{{statusCount.icon}}</mat-icon>
+          {{statusCount.count}}
+        </span>
+      </span>
 
-      <span class="consoles_actions">
+      <span
+        class="consoles_actions"
+        [class.consoles_actions_empty]="!consoleItem.name">
         <ng-container *ngIf="renamedConsoleID === consoleItem.id; else renameActions">
           <button mat-icon-button (click)="onSaveRename(consoleItem.id)">
             <mat-icon>check</mat-icon>

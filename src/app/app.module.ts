@@ -75,6 +75,7 @@ import {ConsolesService} from './common/services/consoles.service';
 import {ConsolesComponent} from './pages/consoles/consoles.component';
 import {ParentGameChooserComponent} from './pages/game-editor/elements/parent-game-chooser/parent-game-chooser.component';
 import {ThemeService} from './common/services/theme.service';
+import {ScreenTitleService} from './common/services/screen-title.service';
 
 registerLocaleData(ruLocale);
 
@@ -172,6 +173,7 @@ export const MY_FORMATS: MatDateFormats = {
     StatisticService,
     ConsolesService,
     ThemeService,
+    ScreenTitleService,
     {provide: MAT_DATE_FORMATS, useValue: MY_FORMATS},
     {provide: LOCALE_ID, useValue: 'ru'},
   ],

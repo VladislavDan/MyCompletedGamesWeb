@@ -2,9 +2,10 @@ import {ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, Outp
 import {Router} from '@angular/router';
 
 import {routs} from '../../../../common/navigate.constants';
-import {ICombinedGamesObject} from '../../../../common/types/ICombinedGamesObject';
+import {ALL_GAMES_LIST, GamesListName, ICombinedGamesObject} from '../../../../common/types/ICombinedGamesObject';
 import {IGame} from '../../../../common/types/IGame';
 import {EStatus} from '../../../../common/types/EStatus';
+import {translate} from '../../../../common/i18n/ru';
 import {IConsoleItem} from '../../../../common/types/IConsoleItem';
 import {getDlcCountByGameID} from '../../logics/getDlcCountByGameID';
 
@@ -23,10 +24,11 @@ export class GamesListComponent implements OnChanges {
   public games: ICombinedGamesObject = {
     [EStatus.ABANDONED]: [],
     [EStatus.DONE]: [],
-    [EStatus.IN_PROGRESS]: []
+    [EStatus.IN_PROGRESS]: [],
+    [ALL_GAMES_LIST]: []
   };
   @Input()
-  public listName: EStatus = EStatus.IN_PROGRESS;
+  public listName: GamesListName = EStatus.IN_PROGRESS;
   @Input()
   public parentId: number | null = null;
   @Input()
@@ -81,6 +83,11 @@ export class GamesListComponent implements OnChanges {
     return Object.keys(this.selectedGameIDs).filter((gameID: string) => this.selectedGameIDs[Number(gameID)]).length;
   }
 
+  public get allSelected(): boolean {
+    const games = this.games[this.listName];
+    return games.length > 0 && games.every((game: IGame) => this.selectedGameIDs[game.id]);
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['games']) {
       this.dlcCountByGameID = getDlcCountByGameID(this.games);
@@ -131,6 +138,19 @@ export class GamesListComponent implements OnChanges {
       ...this.selectedGameIDs,
       [gameID]: !this.selectedGameIDs[gameID]
     };
+  }
+
+  onToggleSelectAll() {
+    if (this.allSelected) {
+      this.selectedGameIDs = {};
+      return;
+    }
+
+    const nextSelection: {[gameID: number]: boolean} = {};
+    this.games[this.listName].forEach((game: IGame) => {
+      nextSelection[game.id] = true;
+    });
+    this.selectedGameIDs = nextSelection;
   }
 
   onBulkEdit() {

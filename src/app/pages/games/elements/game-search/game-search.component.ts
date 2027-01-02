@@ -34,6 +34,9 @@ export class GameSearchComponent implements OnChanges, OnDestroy {
   public parentGameName = '';
 
   @Input()
+  public consoleFilter: string | number = 'none';
+
+  @Input()
   public toolsVisible = false;
 
   @Output()
@@ -57,7 +60,14 @@ export class GameSearchComponent implements OnChanges, OnDestroy {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['parentId']) {
+    if (changes['consoleFilter']) {
+      this.filter = {
+        ...this.filter,
+        consoleID: this.consoleFilter
+      };
+    }
+
+    if (changes['parentId'] || changes['consoleFilter']) {
       this.consolesService.consolesLoadChannel.next('');
       this.onChangedFilter();
     }

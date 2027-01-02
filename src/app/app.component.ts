@@ -8,6 +8,10 @@ import {BreakpointObserver} from '@angular/cdk/layout';
 import {InitializationDataService} from './common/services/initialization-data.service';
 import {ThemeService} from './common/services/theme.service';
 import {translate} from './common/i18n/ru';
+import {ScreenTitleService} from './common/services/screen-title.service';
+import {ALL_GAMES_LIST, GamesListName} from './common/types/ICombinedGamesObject';
+import {EStatus} from './common/types/EStatus';
+import {getGamesListTitle} from './pages/games/logics/getGamesListTitle';
 
 @Component({
   selector: 'app-root',
@@ -27,12 +31,16 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private routerSubscription: Subscription;
   private breakpointSubscription: Subscription;
+  private screenTitleSubscription: Subscription;
+  private gamesListName: GamesListName | null = null;
+  private gamesCount: number | null = null;
 
   constructor(
     private router: Router,
     public initializationDataService: InitializationDataService,
     private breakpointObserver: BreakpointObserver,
-    public themeService: ThemeService
+    public themeService: ThemeService,
+    private screenTitleService: ScreenTitleService
   ) {
 
     this.routerSubscription = this.router.events.subscribe(params => {
@@ -53,6 +61,15 @@ export class AppComponent implements OnInit, OnDestroy {
       .subscribe((result) => {
         this.isMobile = result.matches;
       });
+
+    this.screenTitleSubscription = this.screenTitleService.gamesScreenTitleChannel.subscribe((title) => {
+      this.gamesListName = title.listName;
+      this.gamesCount = title.count;
+
+      if (this.isGameScreen) {
+        this.screenLabel = this.getGamesScreenLabel(this.router.url);
+      }
+    });
   }
 
   ngOnInit(): void {
@@ -63,6 +80,7 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.routerSubscription.unsubscribe();
     this.breakpointSubscription.unsubscribe();
+    this.screenTitleSubscription.unsubscribe();
   }
 
   onClickAdd() {
@@ -107,9 +125,32 @@ export class AppComponent implements OnInit, OnDestroy {
       return translate('screen.chart');
     }
     if(url.indexOf(routs.games) >= 0) {
-      return translate('screen.games');
+      return this.getGamesScreenLabel(url);
     }
 
     return this.title;
+  }
+
+  private getGamesScreenLabel(url: string): string {
+    const listName = this.getGamesListName(url);
+    const title = getGamesListTitle(listName);
+
+    if (this.gamesListName === listName && this.gamesCount !== null) {
+      return `${title} ${this.gamesCount}`;
+    }
+
+    return title;
+  }
+
+  private getGamesListName(url: string): GamesListName {
+    const path = url.split('?')[0];
+    const listName = decodeURIComponent(path.split('/')[2] || '');
+
+    if (listName === EStatus.DONE || listName === EStatus.IN_PROGRESS
+      || listName === EStatus.ABANDONED || listName === ALL_GAMES_LIST) {
+      return listName;
+    }
+
+    return EStatus.IN_PROGRESS;
   }
 }

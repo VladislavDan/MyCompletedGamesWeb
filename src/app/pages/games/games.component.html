@@ -1,9 +1,3 @@
-<game-search
-  [parentId]="parentId"
-  [parentGameName]="parentGameName"
-  [toolsVisible]="searchToolsVisible"
-  (toolsActiveChange)="onSearchToolsActiveChange($event)">
-</game-search>
 <games-list
   [games]="games"
   [listName]="listName"
@@ -12,4 +6,11 @@
   [searchToolsVisible]="searchToolsVisible"
   [searchToolsActive]="searchToolsActive"
   (searchToolsToggle)="onSearchToolsToggle()">
+  <game-search
+    [parentId]="parentId"
+    [parentGameName]="parentGameName"
+    [consoleFilter]="consoleFilter"
+    [toolsVisible]="searchToolsVisible"
+    (toolsActiveChange)="onSearchToolsActiveChange($event)">
+  </game-search>
 </games-list>

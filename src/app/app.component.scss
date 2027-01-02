@@ -25,6 +25,13 @@
 .title {
   display: flex;
   align-items: center;
+  min-width: 0;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 .toolbar-actions {

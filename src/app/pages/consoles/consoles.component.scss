@@ -26,6 +26,14 @@
   border-bottom: 1px solid var(--app-border);
 }
 
+:host ::ng-deep .consoles_list .consoles_item_no-console {
+  background-color: var(--app-primary-soft);
+}
+
+.consoles_show-games {
+  flex-shrink: 0;
+}
+
 :host ::ng-deep .consoles_list .mat-list-item-content {
   width: 100%;
   box-sizing: border-box;
@@ -48,16 +56,62 @@
   min-width: 0;
 }
 
-.consoles_count {
+.consoles_counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
   flex-shrink: 0;
-  padding: 2px 10px;
-  border-radius: 12px;
-  font-size: 13px;
+}
+
+.consoles_count {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 11px;
   font-weight: 500;
-  line-height: 20px;
-  color: var(--app-muted);
-  background-color: var(--app-badge);
+  line-height: 16px;
   white-space: nowrap;
+
+  &_in-progress {
+    color: #ef6c00;
+    background-color: rgba(239, 108, 0, 0.12);
+  }
+
+  &_done {
+    color: #2e7d32;
+    background-color: rgba(46, 125, 50, 0.12);
+  }
+
+  &_abandoned {
+    color: #c62828;
+    background-color: rgba(198, 40, 40, 0.12);
+  }
+}
+
+.consoles_count-icon {
+  font-size: 12px;
+  width: 12px;
+  height: 12px;
+}
+
+:host-context(html.dark-theme) .consoles_count {
+  &_in-progress {
+    color: #ffb74d;
+    background-color: rgba(255, 183, 77, 0.16);
+  }
+
+  &_done {
+    color: #81c784;
+    background-color: rgba(129, 199, 132, 0.16);
+  }
+
+  &_abandoned {
+    color: #e57373;
+    background-color: rgba(229, 115, 115, 0.16);
+  }
 }
 
 .consoles_actions {
@@ -66,6 +120,10 @@
   justify-content: flex-end;
   flex-shrink: 0;
   min-width: 80px;
+
+  &_empty {
+    min-width: 0;
+  }
 }
 
 .consoles_empty {
@@ -73,3 +131,4 @@
   text-align: center;
   color: var(--app-muted);
 }
+

@@ -1,5 +1,5 @@
 import {IGame} from '../../../common/types/IGame';
-import {ICombinedGamesObject} from '../../../common/types/ICombinedGamesObject';
+import {ALL_GAMES_LIST, ICombinedGamesObject} from '../../../common/types/ICombinedGamesObject';
 import {EStatus} from '../../../common/types/EStatus';
 
 export const combineGamesByStatus = (games: IGame[]): ICombinedGamesObject => {
@@ -18,6 +18,7 @@ export const combineGamesByStatus = (games: IGame[]): ICombinedGamesObject => {
   return {
     [EStatus.IN_PROGRESS]: inProgressGames,
     [EStatus.DONE]: doneGames,
-    [EStatus.ABANDONED]: abandoned
+    [EStatus.ABANDONED]: abandoned,
+    [ALL_GAMES_LIST]: games
   };
 }

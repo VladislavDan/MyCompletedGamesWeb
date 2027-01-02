@@ -28,6 +28,7 @@ export const ru: {[key: string]: string} = {
   'nav.done': 'Пройденные игры',
   'nav.inProgress': 'Игры в процессе',
   'nav.abandoned': 'Брошенные игры',
+  'nav.allGames': 'Все игры',
   'nav.consoles': 'Консоли',
   'nav.chart': 'Статистика',
   'nav.googleBackups': 'Бэкапы Google Drive',
@@ -73,6 +74,9 @@ export const ru: {[key: string]: string} = {
   'editor.delete': 'Удалить',
   'editor.unchanged': 'Не менять',
   'editor.bulkEdit': 'Редактировать несколько игр',
+  'editor.bulkEditSelected': 'Выделенные',
+  'editor.selectAll': 'Выбрать все',
+  'editor.deselectAll': 'Снять выделение',
   'editor.exitSelection': 'Отменить выбор',
 
   'game.creationDate': 'Дата создания: ',
@@ -83,6 +87,7 @@ export const ru: {[key: string]: string} = {
 
   'consoles.title': 'Консоли',
   'consoles.noConsole': 'Без консоли',
+  'consoles.showGames': 'Показать игры',
   'consoles.gamesOne': 'игра',
   'consoles.gamesFew': 'игры',
   'consoles.gamesMany': 'игр',

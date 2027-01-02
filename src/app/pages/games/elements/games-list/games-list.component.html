@@ -1,19 +1,16 @@
 <div class="games-list_toolbar">
   <div class="games-list_header">
-    <div class="games-list_title">
-      <span>{{listName | statusTr}} {{games[listName].length}}</span>
-      <button
-        mat-icon-button
-        type="button"
-        class="games-list_search-toggle"
-        [class.games-list_search-toggle_active]="searchToolsVisible || searchToolsActive"
-        (click)="onSearchToolsToggle()"
-        [attr.aria-label]="'search.toggle' | tr"
-        [title]="'search.toggle' | tr">
-        <mat-icon>filter_alt</mat-icon>
-        <span class="games-list_search-badge" *ngIf="searchToolsActive"></span>
-      </button>
-    </div>
+    <button
+      mat-icon-button
+      type="button"
+      class="games-list_search-toggle"
+      [class.games-list_search-toggle_active]="searchToolsVisible || searchToolsActive"
+      (click)="onSearchToolsToggle()"
+      [attr.aria-label]="'search.toggle' | tr"
+      [title]="'search.toggle' | tr">
+      <mat-icon>filter_alt</mat-icon>
+      <span class="games-list_search-badge" *ngIf="searchToolsActive"></span>
+    </button>
     <div class="games-list_sort-controls">
       <button
         mat-icon-button
@@ -43,14 +40,27 @@
       <mat-icon>close</mat-icon>
     </button>
     <button
-      mat-stroked-button
+      mat-flat-button
+      color="primary"
       type="button"
       class="games-list_bulk-edit"
       [disabled]="selectedCount === 0"
-      (click)="onBulkEdit()">
-      {{ 'editor.bulkEdit' | tr }}
+      (click)="onBulkEdit()"
+      [attr.aria-label]="'editor.bulkEdit' | tr"
+      [title]="'editor.bulkEdit' | tr">
+      <mat-icon>edit</mat-icon>
+      {{ 'editor.bulkEditSelected' | tr }}
+    </button>
+    <button
+      mat-stroked-button
+      type="button"
+      class="games-list_select-all"
+      (click)="onToggleSelectAll()">
+      {{ (allSelected ? 'editor.deselectAll' : 'editor.selectAll') | tr }}
     </button>
   </div>
+
+  <ng-content></ng-content>
 </div>
 
 <mat-list *ngIf="games[listName].length > 0">

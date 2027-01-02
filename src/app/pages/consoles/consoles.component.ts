@@ -1,4 +1,5 @@
 import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
 import {Subscription} from 'rxjs';
 
 import {ConsolesService} from '../../common/services/consoles.service';
@@ -6,7 +7,11 @@ import {IConsoleItem} from '../../common/types/IConsoleItem';
 import {ErrorService} from '../../parts/error/error.service';
 import {ConfirmService} from '../../parts/confirm/confirm.service';
 import {IBackup} from '../../common/types/IBackup';
-import {translate} from '../../common/i18n/ru';
+import {EStatus} from '../../common/types/EStatus';
+import {statusLabel, translate} from '../../common/i18n/ru';
+import {routs} from '../../common/navigate.constants';
+import {ALL_GAMES_LIST} from '../../common/types/ICombinedGamesObject';
+import {NULL_CONSOLE_ID} from '../../common/logics/consoles';
 
 @Component({
   selector: 'consoles',
@@ -28,7 +33,8 @@ export class ConsolesComponent implements OnInit, OnDestroy {
     private consolesService: ConsolesService,
     private errorService: ErrorService,
     private confirmService: ConfirmService,
-    private changeDetectorRef: ChangeDetectorRef
+    private changeDetectorRef: ChangeDetectorRef,
+    private router: Router
   ) {
 
     this.subscription.add(
@@ -129,23 +135,35 @@ export class ConsolesComponent implements OnInit, OnDestroy {
     return consoleItem.name ? consoleItem.name : translate('consoles.noConsole');
   }
 
-  getGamesCountLabel(count: number): string {
-    const absCount = Math.abs(count) % 100;
-    const lastDigit = absCount % 10;
+  onShowConsoleGames(consoleItem: IConsoleItem): void {
+    const consoleFilter = consoleItem.id === NULL_CONSOLE_ID ? 'noConsole' : consoleItem.id;
 
-    if (absCount > 10 && absCount < 20) {
-      return `${count} ${translate('consoles.gamesMany')}`;
-    }
+    this.router.navigate([routs.games, ALL_GAMES_LIST], {
+      queryParams: {console: consoleFilter}
+    });
+  }
 
-    if (lastDigit === 1) {
-      return `${count} ${translate('consoles.gamesOne')}`;
-    }
-
-    if (lastDigit >= 2 && lastDigit <= 4) {
-      return `${count} ${translate('consoles.gamesFew')}`;
-    }
-
-    return `${count} ${translate('consoles.gamesMany')}`;
+  getStatusCounts(consoleItem: IConsoleItem): Array<{count: number, cssClass: string, icon: string, title: string}> {
+    return [
+      {
+        count: consoleItem.gamesCountByStatus[EStatus.IN_PROGRESS],
+        cssClass: 'in-progress',
+        icon: 'directions_run',
+        title: `${statusLabel(EStatus.IN_PROGRESS)}: ${consoleItem.gamesCountByStatus[EStatus.IN_PROGRESS]}`
+      },
+      {
+        count: consoleItem.gamesCountByStatus[EStatus.DONE],
+        cssClass: 'done',
+        icon: 'check_circle',
+        title: `${statusLabel(EStatus.DONE)}: ${consoleItem.gamesCountByStatus[EStatus.DONE]}`
+      },
+      {
+        count: consoleItem.gamesCountByStatus[EStatus.ABANDONED],
+        cssClass: 'abandoned',
+        icon: 'close',
+        title: `${statusLabel(EStatus.ABANDONED)}: ${consoleItem.gamesCountByStatus[EStatus.ABANDONED]}`
+      }
+    ];
   }
 
   private isConsoleExisted(consoleName: string): boolean {

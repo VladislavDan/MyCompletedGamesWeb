@@ -21,19 +21,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 12px;
   font-weight: 500;
-}
-
-.games-list_title {
-  display: flex;
-  align-items: center;
-  gap: 2px;
 }
 
 .games-list_search-toggle {
   position: relative;
+  flex-shrink: 0;
 }
 
 .games-list_search-toggle_active {
@@ -58,31 +53,57 @@
 }
 
 .games-list_bulk-edit {
-  flex: 1;
+  flex-shrink: 0;
+  padding: 0 14px;
+  white-space: nowrap;
+
+  mat-icon {
+    margin-right: 6px;
+  }
+}
+
+.games-list_select-all {
+  flex-shrink: 0;
 }
 
 .games-list_sort-controls {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: flex-end;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .games-list_sort {
-  width: 220px;
+  width: 200px;
+  max-width: 100%;
 }
 
-:host .games-list_sort .mat-form-field-wrapper {
+:host ::ng-deep .games-list_sort .mat-form-field-wrapper {
   padding-bottom: 0;
+  margin: 0;
 }
 
-:host .games-list_sort .mat-form-field-flex {
-  height: 40px;
+:host ::ng-deep .games-list_sort .mat-form-field-flex {
+  height: 36px;
   align-items: center;
+  padding: 0 8px;
 }
 
-:host .games-list_sort .mat-form-field-infix {
-  padding: 8px 0;
+:host ::ng-deep .games-list_sort .mat-form-field-infix {
+  padding: 6px 0;
   border-top: 0;
+  width: auto;
+}
+
+:host ::ng-deep .games-list_sort .mat-form-field-outline {
+  top: 0;
+}
+
+:host ::ng-deep .games-list_sort .mat-form-field-label-wrapper {
+  top: -0.85em;
+  padding-top: 0.85em;
 }
 
 .games-list_sort-direction {
@@ -111,6 +132,20 @@
 
 @media (max-width: 959px) {
   .games-list_toolbar {
-    padding: 6px 6px 0 6px;
+    padding: 10px 4px 0 4px;
+  }
+
+  .games-list_header {
+    gap: 8px;
+  }
+
+  .games-list_sort {
+    width: 188px;
+    min-width: 0;
+    max-width: 188px;
+  }
+
+  :host ::ng-deep .games-list_sort .mat-select-value {
+    font-size: 13px;
   }
 }

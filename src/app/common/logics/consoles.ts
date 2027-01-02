@@ -1,8 +1,9 @@
 import {IBackup} from '../types/IBackup';
 import {IGame} from '../types/IGame';
 import {IConsole} from '../types/IConsole';
-import {IConsoleItem} from '../types/IConsoleItem';
+import {IConsoleGamesCountByStatus, IConsoleItem} from '../types/IConsoleItem';
 import {IConsoleSave} from '../types/IConsoleSave';
+import {EStatus} from '../types/EStatus';
 import {translate} from '../i18n/ru';
 
 export const NULL_CONSOLE_ID = 0;
@@ -19,27 +20,41 @@ const getConsoles = (backup: IBackup): IConsole[] => {
   return Array.isArray(backup.consoles) ? backup.consoles : [];
 };
 
+const getGamesCountByStatus = (games: IGame[]): IConsoleGamesCountByStatus => {
+  return {
+    [EStatus.IN_PROGRESS]: games.filter((game: IGame) => game.status === EStatus.IN_PROGRESS).length,
+    [EStatus.DONE]: games.filter((game: IGame) => game.status === EStatus.DONE).length,
+    [EStatus.ABANDONED]: games.filter((game: IGame) => game.status === EStatus.ABANDONED).length
+  };
+};
+
+const getConsoleItem = (id: number, name: string, games: IGame[]): IConsoleItem => {
+  return {
+    id,
+    name,
+    gamesCount: games.length,
+    gamesCountByStatus: getGamesCountByStatus(games)
+  };
+};
+
 export const getConsolesItems = (backup: IBackup, searchText: string): IConsoleItem[] => {
   const games = getGames(backup);
   const filterValue = (searchText || '').toLowerCase();
 
   const consolesItems: IConsoleItem[] = getConsoles(backup)
     .filter((consoleItem: IConsole) => !filterValue || consoleItem.name.toLowerCase().includes(filterValue))
-    .map((consoleItem: IConsole) => ({
-      id: consoleItem.id,
-      name: consoleItem.name,
-      gamesCount: games.filter((game: IGame) => game.consoleID === consoleItem.id).length
-    }))
+    .map((consoleItem: IConsole) => getConsoleItem(
+      consoleItem.id,
+      consoleItem.name,
+      games.filter((game: IGame) => game.consoleID === consoleItem.id)
+    ))
     .sort((firstItem: IConsoleItem, secondItem: IConsoleItem) => firstItem.name.localeCompare(secondItem.name));
 
-  const hasGamesWithoutConsole = games.some((game: IGame) => game.consoleID == null);
+  const gamesWithoutConsole = games.filter((game: IGame) => game.consoleID == null);
+  const noConsoleLabel = translate('consoles.noConsole').toLowerCase();
 
-  if (hasGamesWithoutConsole && !filterValue) {
-    consolesItems.push({
-      id: NULL_CONSOLE_ID,
-      name: '',
-      gamesCount: games.filter((game: IGame) => game.consoleID == null).length
-    });
+  if (!filterValue || noConsoleLabel.includes(filterValue)) {
+    consolesItems.unshift(getConsoleItem(NULL_CONSOLE_ID, '', gamesWithoutConsole));
   }
 
   return consolesItems;

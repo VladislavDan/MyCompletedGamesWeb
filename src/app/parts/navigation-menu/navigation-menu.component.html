@@ -28,6 +28,15 @@
     <span>{{ 'nav.abandoned' | tr }}</span>
   </a>
 
+  <a
+    mat-list-item
+    class="navigation-menu_item"
+    routerLinkActive="navigation-menu_active"
+    [routerLink]="[routs.games, allGamesList]">
+    <mat-icon matListIcon>sports_esports</mat-icon>
+    <span>{{ 'nav.allGames' | tr }}</span>
+  </a>
+
   <div class="navigation-menu_group-title">{{ 'nav.group.management' | tr }}</div>
 
   <a

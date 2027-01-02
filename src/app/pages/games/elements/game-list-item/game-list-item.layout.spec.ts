@@ -39,8 +39,8 @@ interface IListItem {
 class LayoutHostComponent {
   public width = 700;
   public consoles: IConsoleItem[] = [
-    {id: 1, name: 'PlayStation 5', gamesCount: 10},
-    {id: 2, name: 'Xbox Series X', gamesCount: 5}
+    {id: 1, name: 'PlayStation 5', gamesCount: 10, gamesCountByStatus: {'In Progress': 2, Done: 7, Abandoned: 1}},
+    {id: 2, name: 'Xbox Series X', gamesCount: 5, gamesCountByStatus: {'In Progress': 1, Done: 4, Abandoned: 0}}
   ];
   public items: IListItem[] = [
     {
